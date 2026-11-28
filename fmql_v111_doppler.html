@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FMQL多普勒：射频、中频与基带</title><style>body{font:17px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#203044;background:#f3f6fa;margin:0}main{max-width:1160px;margin:30px auto;background:white;padding:36px;border-radius:16px}h1{font-size:32px}h2{margin-top:32px;font-size:24px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;border:1px solid #dce4ed;text-align:left}th{background:#eaf1fa}pre{background:#edf2f7;padding:18px;overflow:auto}.meta{color:#596c80}.notice{padding:16px;border-left:5px solid #d89520;background:#fff5df}.lead{font-size:19px}img{width:100%;height:auto;border:1px solid #ddd}a{color:#195b9f}figure{margin:28px 0}figcaption{font-weight:600}</style><main><nav><a href="catalog.html">完整图册</a> · <a href="fmql_v111_bandwidth.html">此前的捕获与跟踪带宽</a></nav><h1>多普勒如何从射频传到中频和基带</h1>
+<p class="meta">2026-11-28 · MATLAB R2024b 实际运行 · fmql045timepmodule_v1.1.1 默认参数</p>
+<p class="lead">相对运动作用于整个传播波形：既改变载波频率，也改变基带包络的时间尺度。固定本振只搬移频谱中心，不会自动消除多普勒。</p>
+<div class="notice">本次为单径、无噪声、匀速、理想本振的功能仿真。使用工程 PN3 和量化 TX/RX FIR；没有运行接收机 DLL、Costas、FFT 判决和解帧，不据此宣布可用速度范围或 1 ns 精度。</div>
+<h2>1. 参数来自哪里</h2>
+<p>射频默认值来自 MW_app/config/dataBase.c 第76行的 paParams 第四项：2800000000 Hz，即2.8 GHz。PL中频70 MHz，处理采样率250 MSPS，码率12.5 Mchip/s，PN长度1000。本次沿用已核对的201抽头TX和48抽头RX滤波器。板上可从EEPROM载入其他射频配置，实际运行频率仍应回读确认。</p>
+<h2>2. 一个公式同时包含两种影响</h2>
+<pre>v > 0 表示两站远离，Δτ(t) = v·t/c
+接收基带：r(t) = s(t − Δτ(t)) · exp(−j·2π·fc·Δτ(t))
+匀速时：  r(t) = s((1−v/c)t) · exp(j·2π·fD·t)
+载波频偏：fD = −fc·v/c
+收到码率：Rc_rx = Rc·(1−v/c)</pre>
+<p>第一项 s(t−Δτ) 是包络时间伸缩：码片边沿逐渐移动。第二项是载波相位随时间变化，在复基带中表现为I/Q旋转。二者来自同一个变化的传播时延，不能分别按2.8 GHz和70 MHz再各加一次多普勒。</p>
+<p>采用 v≪c 的一阶近似。固定传播时延和固定相位已作为共同基准去除；本次只观察运动产生的增量，不包含距离变化的路径损耗、独立本振频差、多径和加速度。</p>
+<h2>3. 300 km/h远离：三个信号域的结果</h2>
+<table><tr><th>位置</th><th>载频或中心偏移</th><th>说明</th></tr>
+<tr><td>发射射频</td><td>2,800,000,000 Hz</td><td>源码默认工作频率</td></tr>
+<tr><td>接收射频</td><td>2,799,999,221.684 Hz</td><td>减少约778.316 Hz</td></tr>
+<tr><td>接收中频</td><td>69,999,221.684 Hz</td><td>示例采用固定2.73 GHz低侧本振，仍偏离70 MHz约−778.316 Hz</td></tr>
+<tr><td>70 MHz数字下变频后的基带</td><td>-778.316 Hz残余频偏</td><td>已用CW诊断波形在250 MSPS数值下变频核对</td></tr></table>
+<p><b>这是同一个频偏经过两次频谱搬移，不是三个独立的多普勒。</b>如果实物采用高侧混频，频谱翻转可能改变频偏符号，绝对值关系不变。本次没有把低侧本振示例认定为实物射频模块的内部结构。</p>
+<p>2.8 GHz射频用复包络等效建模，未在250 MSPS下直接采样2.8 GHz实载波，因而没有把混叠频率当射频频率。</p>
+<h2>4. 基带码片也在变化</h2>
+<p>该速度下接收码率约为 <b>12,499,996.525374 chip/s</b>，比12,500,000 chip/s慢 <b>3.474626 chip/s</b>。95 ms内额外传播时延增加 <b>26.407 ns</b>，对应 <b>0.3301码片</b>。本地ADC时钟仍是250 MHz；变化的是它看到的无线波形边沿。</p>
+<table><tr><th>远离速度 / km/h</th><th>载波频偏 / Hz</th><th>码率变化 / chip/s</th><th>95 ms时延增量 / ns</th></tr><tr><td>0</td><td>-0.00</td><td>-0.0000</td><td>0.000</td></tr><tr><td>30</td><td>-77.83</td><td>-0.3475</td><td>2.641</td></tr><tr><td>100</td><td>-259.44</td><td>-1.1582</td><td>8.802</td></tr><tr><td>300</td><td>-778.32</td><td>-3.4746</td><td>26.407</td></tr><tr><td>600</td><td>-1556.63</td><td>-6.9493</td><td>52.814</td></tr><tr><td>1000</td><td>-2594.39</td><td>-11.5821</td><td>88.024</td></tr></table>
+<p>因此需要同时考虑：载波环/NCO补偿频偏与相位，DLL/码NCO或重采样补偿码相位与速率。消除I/Q旋转以后，码片漂移仍然存在。宽带信号各频率分量的多普勒略有不同，可参考<a href="https://www.mathworks.com/help/phased/ref/phased.widebandfreespace-system-object.html">MathWorks宽带自由空间模型说明</a>。</p>
+<h2>5. MATLAB实际做了什么</h2>
+<ol><li>生成工程PN3，经实际TX FIR形成周期性稳态波形。使用恒定数据极性，专门隔离传播影响，不伪装成完整业务帧。</li>
+<li>设置静止、仅载波频偏、频偏加时间伸缩三个条件。RX FIR始终位于传播之后，在固定接收时钟上工作；每个窗口补足滤波历史样点。</li>
+<li>从0到1秒取多个80 μs高采样率窗口，另取95 ms窗口。每个窗口按它的绝对时刻重新计算时变时延，没有将同一段波形循环回放冒充时间推进。</li>
+<li>对同时包含两种影响的信号施加已知真值的理想载波补偿，再观察包络漂移及原码相位位置的相关功率。</li>
+<li>用相关峰估计时延，与模型施加的时延交叉核对；最大差为 0.0033 ns。这是无噪声合成波形插值一致性检查，不能当作硬件精度。</li>
+<li>额外使用−5 MHz、0、+5 MHz诊断基带单音，核对输出频率为 (1−v/c)·fBB+fD。理想载波补偿后，±5 MHz分量仍分别保留约∓1.39 Hz的伸缩偏差。</li></ol>
+<p>95 ms处，在未调整本地码相位的条件下：仅载波频偏的相关功率损失约 0.055 dB；频偏加伸缩约 1.709 dB；后者经理想载波补偿仍损失约 1.654 dB。这个对照说明码跟踪是必要的，不代表实际DLL工作时也会有相同损失。</p>
+<p>本地复现主文件：scripts/analysis/run_fmql_v111_doppler.m。结果目录：results/fmql_v111_doppler_20261128，含.mat、.fig、速度表CSV、频率核对CSV、各窗口相关结果、参数来源和运行日志。结尾标记 FMQL_V111_DOPPLER_PASS。原PL/PS源码未修改。</p>
+<h2>6. 仿真图</h2><figure><figcaption>射频、中频和基带的频偏关系</figcaption><img src="09_无线性能与鲁棒性/120_FMQL111_射频中频基带多普勒.png" alt="射频、中频和基带的频偏关系"></figure><figure><figcaption>为什么只补载波频偏不够</figcaption><img src="09_无线性能与鲁棒性/121_FMQL111_多普勒码片时间伸缩.png" alt="为什么只补载波频偏不够"></figure></main></html>

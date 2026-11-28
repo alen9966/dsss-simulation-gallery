@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "copied_files": 196,
+  "copied_files": 198,
   "original_files_preserved": true,
   "files": [
     {
@@ -6035,6 +6035,46 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：Prompt 估计器 IIR 和 95 ms 突发回放示意；不是 TDD 实测或周期精确仿真。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。"
+    },
+    {
+      "category": 9,
+      "source": "project/results/fmql_v111_doppler_20261128/01_rf_if_baseband_doppler.png",
+      "filename": "120_FMQL111_射频中频基带多普勒.png",
+      "status": "功能仿真：FMQL v1.1.1 默认2.8GHz匀速多普勒",
+      "note": "固定低侧本振的示例，300 km/h远离产生约-778.3Hz频偏，中频和基带保留此偏移；混频侧仅为模型条件。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。",
+      "requested_module_ids": [
+        "script_fmql_v111_doppler"
+      ],
+      "relative_path": "09_无线性能与鲁棒性/120_FMQL111_射频中频基带多普勒.png",
+      "decoded_pixel_sha256": "3e574ac2fa3e57fedc52e7cde3098ec02ef1da8906db5fa36af1b50082cac797",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_doppler",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：固定低侧本振的示例，300 km/h远离产生约-778.3Hz频偏，中频和基带保留此偏移；混频侧仅为模型条件。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。"
+    },
+    {
+      "category": 9,
+      "source": "project/results/fmql_v111_doppler_20261128/02_code_time_scaling.png",
+      "filename": "121_FMQL111_多普勒码片时间伸缩.png",
+      "status": "功能仿真：FMQL v1.1.1 默认2.8GHz匀速多普勒",
+      "note": "实际PN3、201/48抽头FIR的时变时延波形窗口；只补偿载波后仍有码相位漂移。相关估计精度仅为无噪声模型核对。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。",
+      "requested_module_ids": [
+        "script_fmql_v111_doppler"
+      ],
+      "relative_path": "09_无线性能与鲁棒性/121_FMQL111_多普勒码片时间伸缩.png",
+      "decoded_pixel_sha256": "6ed07d76971c8892e2f29fae33b0e712eac4afc877e96b013ce67b73a31eede6",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_doppler",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：实际PN3、201/48抽头FIR的时变时延波形窗口；只补偿载波后仍有码相位漂移。相关估计精度仅为无噪声模型核对。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。"
     }
   ]
 }
