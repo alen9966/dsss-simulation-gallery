@@ -811,6 +811,17 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 <li><a href="03_FFT%E6%8D%95%E8%8E%B7/114_%E5%AE%98%E6%96%B9AD9361_400us%E5%89%8D%E7%AB%AF%E4%B8%8EPN%E6%8D%95%E8%8E%B7.png">114_官方AD9361_400us前端与PN捕获.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">run_ad9361_replay.m；scripts/replay/mw_sync_capture.m；scripts/replay/mw_sync_track.m；scripts/replay/mw_sync_plot.m</p>
 </details></article>
+<article id="script_fmql_v111_bandwidth"><h3>FMQL v1.1.1：捕获频偏响应与闭环带宽</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>从同事 FMQL 250 MHz 中频工程提取实际 PI、PN ROM 和 FIR 系数。MATLAB 执行鉴别曲线、闭环幅频、整数 PI 正弦注入、FFT 正确峰频偏损失及回放时间轴分析。详见 fmql_v111_bandwidth.html。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>源码驱动的功能仿真；区别于 native50/V11。平均鉴别器和理想旋转尚未与真实 IP 逐拍对拍。无噪声捕获损失不代表捕获概率、整机通信或 1 ns 精度。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/116_FMQL111_%E7%A0%81%E7%8E%AF%E5%B8%A6%E5%AE%BD.png">116_FMQL111_码环带宽.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="05_Costas%E7%8E%AF/117_FMQL111_%E8%BD%BD%E6%B3%A2%E7%8E%AF%E5%B8%A6%E5%AE%BD.png">117_FMQL111_载波环带宽.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="03_FFT%E6%8D%95%E8%8E%B7/118_FMQL111_%E6%8D%95%E8%8E%B7%E9%A2%91%E5%81%8F%E5%93%8D%E5%BA%94%E4%B8%8E%E6%BB%A4%E6%B3%A2%E5%B8%A6%E5%AE%BD.png">118_FMQL111_捕获频偏响应与滤波带宽.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="07_%E5%8F%8C%E5%90%91%E6%97%B6%E9%9A%99%E4%B8%8E%E6%8E%A5%E5%8F%A3/119_FMQL111_%E7%8E%AF%E8%B7%AF%E6%97%B6%E9%97%B4%E8%BD%B4%E4%B8%8E%E8%BE%85%E5%8A%A9%E4%BC%B0%E8%AE%A1.png">119_FMQL111_环路时间轴与辅助估计.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">scripts/analysis/extract_fmql_v111_bandwidth.py；scripts/analysis/run_fmql_v111_bandwidth.m</p>
+</details></article>
 <h2 id="group-official">E · 官方 AD9361 器件收发台架</h2>
 <p class="groupnote">模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。</p>
 <section class="model-diagram" id="diagram-official"><h3>实际 Simulink 模型框图</h3><p>models/dsss_ad9361_official.slx实际顶层，由MATLAB直接导出；入口open_ad9361_simulink.m，独立构建器build_ad9361_official_simulink.m。默认100ms/70km：148字节在12.5kbps下占94.72ms，另含约233.495us传播时间。waveform模式2ms/70km供波形观察；smoke模式20us/零距离仅做数值回归。功能级组帧/PN1000/FIR201/抽取及量化预生成50MSPS输入，连接官方AD9361 TX FIR/HB/DAC/RF、RF路径Delay/Gain、官方RX RF/ADC/HB/FIR，输出TX/RX Scope、officialRx和Simulation_Time。DAC200MHz/ADC400MHz，RF2GHz，理想公共LO，固定幅度衰减1e-4(-80dB)；70km传播在200MSPS路径取整为46699点，距离与StopTime独立。模拟带宽8/12.5MHz为候选规格，器件噪声非线性未实物标定；无外加AWGN/多径/衰落/独立铷钟。Scope使用1ms Scroll累计时间窗口及有界显示历史，进度每1ms记录；完整源数据在运行初始化时生成，不重复播放保存的12000点预览。新进程20us回归1001点与已验证脚本I/Q最大差值0；100ms初始化5,008,000输入点通过。100ms是已保存配置，不等于长时运行或完整载荷验收；2ms/70km实际计算得到100001点、到达前后RMS分别27.7102/120.3938码值；重验绘图通过。台架无在线DLL/Costas/解帧，完整通信功能参考仍为dsss_ad9361_link.mdl；非真实RTL/实板/测时精度证明。原始三模型保留；公开仅顶层图与说明，不发布官方模型/IP。 当前用户确认条件已于2026-10-16改为1.055GHz、10MHz参考、≤5km；本图仍保留2026-10-15的2GHz/70km条件，不能当成新场景验证，见field_environment.html。</p><div class="diagram-toolbar"><button type="button" data-diagram="official" data-zoom="1">适合宽度</button><button type="button" data-diagram="official" data-zoom="2">放大 2 倍</button><button type="button" data-diagram="official" data-zoom="3">放大 3 倍</button><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" target="_blank" rel="noopener">打开高清原图 / 下载</a></div><p class="note">放大后可横向滚动查看。模型中的S-function内部算法解释见各模块卡片。</p><div class="diagram-viewport"><img id="image-official" loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" alt="E · 官方 AD9361 器件收发台架实际模块及连线"></div></section>
@@ -1675,5 +1686,13 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <tr><td>中图</td><td>输出有效位</td><td>两路 XSim valid</td><td>首个有效输出分别是输入后第 8 拍、第 30 拍。</td></tr>
 <tr><td>下图</td><td>对齐后 I/Q 误差</td><td>两路各取首个有效沿起的 41 点</td><td>差值均为零。整链和物理链路另验。</td></tr>
 </table>
+</details>
+<details><summary>116_FMQL111_码环带宽.png</summary><p>已按登记信息关联模块；具体场景及信号说明：实际 PI 系数和平均鉴别曲线下的 DLL 闭环带宽；整数 PI 正弦注入核对。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details>
+<details><summary>117_FMQL111_载波环带宽.png</summary><p>已按登记信息关联模块；具体场景及信号说明：Costas 带宽随归一化幅度变化；按 80 us 原信号时间计算，非 1 us 集中回放时间。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details>
+<details><summary>118_FMQL111_捕获频偏响应与滤波带宽.png</summary><p>已按登记信息关联模块；具体场景及信号说明：真实 PN3 ROM 的无噪声正确峰频偏损失，20 个抽样相位；非捕获概率；附实际 COE 滤波响应。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details>
+<details><summary>119_FMQL111_环路时间轴与辅助估计.png</summary><p>已按登记信息关联模块；具体场景及信号说明：Prompt 估计器 IIR 和 95 ms 突发回放示意；不是 TDD 实测或周期精确仿真。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
 </details>
 <script>document.querySelectorAll('[data-diagram][data-zoom]').forEach(button=>button.addEventListener('click',()=>{const image=document.getElementById('image-'+button.dataset.diagram);image.style.width=(100*Number(button.dataset.zoom))+'%';}));</script></main></html>

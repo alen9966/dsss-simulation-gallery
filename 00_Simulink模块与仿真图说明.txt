@@ -894,6 +894,21 @@ native50_v11：FFT 捕获与闭环同步回放
 对应图：08_MATLAB_Simulink_RTL对照/113_native50_V11_DLL_NCO_Costas闭环同步.png；登记的新图对应模块；场景及信号说明见图注
 对应图：03_FFT捕获/114_官方AD9361_400us前端与PN捕获.png；登记的新图对应模块；场景及信号说明见图注
 
+FMQL v1.1.1：捕获频偏响应与闭环带宽
+
+作用：从同事 FMQL 250 MHz 中频工程提取实际 PI、PN ROM 和 FIR 系数。MATLAB 执行鉴别曲线、闭环幅频、整数 PI 正弦注入、FFT 正确峰频偏损失及回放时间轴分析。详见 fmql_v111_bandwidth.html。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：源码驱动的功能仿真；区别于 native50/V11。平均鉴别器和理想旋转尚未与真实 IP 逐拍对拍。无噪声捕获损失不代表捕获概率、整机通信或 1 ns 精度。
+日志：
+参数：
+实现：scripts/analysis/extract_fmql_v111_bandwidth.py；scripts/analysis/run_fmql_v111_bandwidth.m
+对应图：04_DLL与解扩/116_FMQL111_码环带宽.png；登记的新图对应模块；场景及信号说明见图注
+对应图：05_Costas环/117_FMQL111_载波环带宽.png；登记的新图对应模块；场景及信号说明见图注
+对应图：03_FFT捕获/118_FMQL111_捕获频偏响应与滤波带宽.png；登记的新图对应模块；场景及信号说明见图注
+对应图：07_双向时隙与接口/119_FMQL111_环路时间轴与辅助估计.png；登记的新图对应模块；场景及信号说明见图注
+
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
 实际模型框图：00_导航与方案说明/21_官方AD9361_器件收发Simulink模型.png
@@ -1756,3 +1771,15 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 上图 | I 路脉冲响应 | 同一合成脉冲的两路 XSim 输出 | 按原始时钟绘制。
 中图 | 输出有效位 | 两路 XSim valid | 首个有效输出分别是输入后第 8 拍、第 30 拍。
 下图 | 对齐后 I/Q 误差 | 两路各取首个有效沿起的 41 点 | 差值均为零。整链和物理链路另验。
+
+图：04_DLL与解扩/116_FMQL111_码环带宽.png
+来源：已按登记信息关联模块；具体场景及信号说明：实际 PI 系数和平均鉴别曲线下的 DLL 闭环带宽；整数 PI 正弦注入核对。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。
+
+图：05_Costas环/117_FMQL111_载波环带宽.png
+来源：已按登记信息关联模块；具体场景及信号说明：Costas 带宽随归一化幅度变化；按 80 us 原信号时间计算，非 1 us 集中回放时间。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。
+
+图：03_FFT捕获/118_FMQL111_捕获频偏响应与滤波带宽.png
+来源：已按登记信息关联模块；具体场景及信号说明：真实 PN3 ROM 的无噪声正确峰频偏损失，20 个抽样相位；非捕获概率；附实际 COE 滤波响应。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。
+
+图：07_双向时隙与接口/119_FMQL111_环路时间轴与辅助估计.png
+来源：已按登记信息关联模块；具体场景及信号说明：Prompt 估计器 IIR 和 95 ms 突发回放示意；不是 TDD 实测或周期精确仿真。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。

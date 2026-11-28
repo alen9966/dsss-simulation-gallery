@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FMQL v1.1.1 捕获与跟踪带宽</title><style>body{font:17px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#203044;background:#f3f6fa;margin:0}main{max-width:1160px;margin:30px auto;background:white;padding:36px;border-radius:16px}h1{font-size:32px}h2{margin-top:32px;font-size:24px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;border:1px solid #dce4ed;text-align:left;overflow-wrap:anywhere}th{background:#eaf1fa}pre{background:#edf2f7;padding:18px;overflow:auto}.meta{color:#596c80}.notice{padding:16px;border-left:5px solid #d89520;background:#fff5df}.lead{font-size:19px}img{width:100%;height:auto;border:1px solid #ddd}a{color:#195b9f}figure{margin:28px 0}figcaption{font-weight:600}@media(max-width:700px){main{padding:18px;margin:0}table{font-size:12px}}</style><main><nav><a href="catalog.html">完整图册</a> · <a href="modules.html#script_fmql_v111_bandwidth">来源与模块</a></nav><h1>FMQL v1.1.1：捕获与跟踪带宽</h1>
+<p class="meta">2026-11-28 · MATLAB R2024b 实际运行 · 来源架构 fmql045_v111_if250</p>
+<p class="lead">本次使用同事的 <b>fmql045timepmodule_v1.1.1</b> 源码、实际 PN ROM 和 FIR 系数。它是 250 MHz 中频方案，不能把以下结果直接套用到 AD9361 的 native50/V11 工程。</p>
+<div class="notice">证据级别：源码参数驱动的功能仿真。包含整数 PI 算术和正弦注入；尚未完成真实 RTL/IP 逐拍闭环对拍，也没有测量板卡的实际带宽。</div>
+<h2>1. 先看结果和定义</h2>
+<table><thead><tr><th>对象</th><th>−3 dB 结果</th><th>单边等效噪声带宽</th><th>适用条件</th></tr></thead><tbody><tr><td>DLL 码环</td><td>76.22 Hz</td><td>120.83 Hz</td><td>载波辅助关闭；平均鉴别曲线；小信号锁定状态</td></tr><tr><td>Costas 载波环</td><td>64.61 Hz</td><td>105.05 Hz</td><td>复幅度 A=16384 码值，按原信号时间解释</td></tr><tr><td>Prompt 频率估计器的 IIR</td><td>128.44 Hz</td><td>201.61 Hz</td><td>相邻 Prompt 的 dot/cross 平滑，不是第三个闭环</td></tr><tr><td>FFT 正确峰频偏响应</td><td>±5.451～±5.556 kHz</td><td>不作为环路噪声带宽</td><td>不同抽样相位的 −3 dB 损失点；无噪声、单一恒定数据符号</td></tr><tr><td>TX 成形 FIR</td><td>6.232 MHz</td><td>未用于环路比较</td><td>单边基带带宽，201 抽头</td></tr><tr><td>RX DDC FIR</td><td>58.022 MHz</td><td>未用于环路比较</td><td>单边基带带宽，48 抽头，配置为单速率</td></tr></tbody></table>
+<p>−3 dB 带宽表示输入相位或码时延发生正弦变化时，输出跟随幅度降至低频值的 1/√2。噪声带宽用 B<sub>n</sub>=∫<sub>0</sub><sup>F<sub>u</sub>/2</sup>|H(f)/H(0)|²df 定义，单位 Hz。两者用途不同，不能互相替代。TX/RX 的 MHz 则是信号滤波通带，不是跟踪带宽。</p>
+<p>TX 与 RX 滤波器串联的单边 −3 dB 带宽为 <b>6.231 MHz</b>，对应对称双边基带宽度约 12.461 MHz；这不是测得的占用带宽。</p>
+<h2>2. 带宽计算为什么用 12.5 kHz</h2>
+<p>250 MHz / 20000 拍 = <b>12.5 kHz</b>，每个码环积分窗为 80 μs，对应 1000 个码片。250 MHz 是 FPGA 处理时钟，12.5 MHz 是码片速率，12.5 kHz 才是本次符号域环路的更新率。</p>
+<p>归一化模块会先积存数据：跳过 80 个输入后用 500 个输入估计幅度，等输入静默 50000 拍（200 μs），再每 250 拍（1 μs）把历史样点送进 Costas。<b>物理信号中的相邻样点依然相隔 80 μs，不能因集中回放就把带宽放大 80 倍。</b>95 ms 突发及约 1.19 ms 回放仅作时序示例，实际缓存样点数取决于捕获位置、有效窗和边界。</p>
+<h2>3. 码环如何建模</h2>
+<p>用实际 PN3 经 TX 201 抽头和 RX 48 抽头滤波，和矩形本地码作周期相关，得到 Early/Late 各偏离 Prompt 半个码片的鉴别曲线。零点附近斜率 K<sub>d</sub>=1.902861/chip。模型采用平均的亚样点鉴别曲线，未实现全速 NCO 的逐拍边沿量化。</p>
+<pre>e[n] = x[n] - y[n]
+α = Kd × C1 / 2^32      β = Kd × C2 / 2^32
+I[n+1] = I[n] + β e[n]
+y[n+1] = y[n] + I[n+1] + α e[n]
+C1 = 0x0407FF7C          C2 = 0x00084188</pre>
+<p>RTL 的除法误差为有符号 Q1.31，乘积取 [62:31]，最终相位校正用一次有效脉冲送给 32 位码 NCO。不能把该校正量当成持续 20000 拍的频率字，否则环路增益会算错。载波辅助增量本次固定为顶层复位默认值 0；运行时控制台若已开启辅助，应再做耦合模型。</p>
+<p>0.02 chip 的小阶跃对应 1.6 ns 模型激励，2% 稳定时间约 <b>27.52 ms</b>。这只描述响应，不证明系统具备 1.6 ns 或 1 ns 的测量精度。</p>
+<h2>4. Costas 为什么不能只报一个固定数</h2>
+<p>鉴相器为 sign(I)×Q，小相差时增益与归一化后的复幅度 A 成正比。按 16 位 Radians 相位端口和 40 位状态的实际截位，α=A·C1/2³⁷，β=A·C2/2³⁷；本环控制量使用旧的频率积分状态：</p>
+<pre>I[n+1] = I[n] + β e[n]
+y[n+1] = y[n] + I[n] + α e[n]
+C1 = 0x02D152            C2 = 0x00081A</pre>
+<table><thead><tr><th>复幅度 A / 码值</th><th>−3 dB / Hz</th><th>噪声带宽 / Hz</th><th>闭环峰化 / dB</th></tr></thead><tbody><tr><td>4096</td><td>26.41</td><td>52.74</td><td>5.16</td></tr><tr><td>8192</td><td>40.23</td><td>70.08</td><td>3.43</td></tr><tr><td>16384</td><td>64.61</td><td>105.05</td><td>2.16</td></tr></tbody></table>
+<p>A=16384 是归一化正确、幅度稳定时的名义模型条件，不是本次对板内幅度的实测。幅度下降后带宽变窄，峰化也明显增加。名义幅度下 0.05 rad 阶跃的 2% 稳定时间约 24.72 ms（原信号时间）。</p>
+<h2>5. FFT 捕获要看频偏损失，不套闭环带宽公式</h2>
+<p>1000 码片积分为 80 μs，补 24 个零后做 1024 点 FFT。理想正确峰的相干功率损失为 sinc²(Δf·80 μs)，第一零点为 ±12.5 kHz。实际 PN、滤波和 20 个抽样相位扫描得到 −3 dB 损失点约 ±5.45～±5.56 kHz。</p>
+<p><b>这个范围不是可靠捕获范围，更不是可靠通信范围。</b>本次假设积分窗处于一个恒定数据符号内、没有噪声和多径；未实现实际 FFT 的所有缩放、截位、固定门限 5000 和均值门限比较。数据跳变、噪声、门限、伪峰以及后续载波环能否拉入，都会改变成功率。图中同时画出了“正确码相位的峰”和“任意位置的最大峰”，避免把错峰当捕获成功。</p>
+<p>12.207 kHz 是 FFT 频率格点间距；100 ms 是成功后的捕获等待参数。前者不是可容忍频偏，后者也不是从开机到捕获成功的时间。</p>
+<h2>6. 本次验证了什么</h2>
+<p>7 个频点（5、15、30、60、120、250、500 Hz）逐个注入小幅正弦码时延/相位，每点模拟 1 秒，后 0.5 秒拟合幅相。传递函数与时域线性递推幅度差均小于 10⁻¹² dB；整数 DLL PI 与理论最大差 0.000004 dB；整数 Costas PI 加理想旋转的最大差 0.0303 dB。</p>
+<p>实际捕获 ROM 与 PN3 共轭 FFT 的相对误差为 3.48e-05，符合 ROM 量化误差量级。RX COE 的量化值与生成 MIF 对称半区逐项一致。两环的线性极点均在单位圆内。MATLAB 日志最终标记为 FMQL_V111_BANDWIDTH_PASS。</p>
+<p>局部传递函数统一写为 H(z)=[a(z−1)+β]/[(z−1)²+a(z−1)+β]；DLL 的 a=α+β，Costas 的 a=α。噪声带宽按该传递函数数值积分。整数模型保留 PI 位宽和环绕，旋转仍是理想复数旋转，鉴别器采用平均模型；因此这是独立交叉核对，并非厂商 IP 位精确等价证明。</p>
+<h2>7. 下一轮应补的验证</h2>
+<ol><li>用真实 IP/RTL 核对 DLL 除法、流水延迟、码 NCO 边沿和 Costas 旋转，确认名义带宽的实现偏差。</li>
+<li>加入实际 FFT 缩放和捕获门限，固定噪声功率，扫描频偏、码相位和符号边界，输出捕获概率与虚警概率。</li>
+<li>按真实 TDD 复位、有效窗和缓存状态验证每个突发的进入锁定过程；不能把连续时间线性响应当作完整 TDD 行为。</li>
+<li>若开启载波辅助码环，固定实际辅助增益和时钟相关性，联合评估码环/载波估计器；最后再用硬件观测核对。</li></ol>
+<h2>8. 源码定位与复现入口</h2>
+<table><thead><tr><th>源文件（相对 sources_1）</th><th>行/位置</th><th>提取内容</th></tr></thead><tbody><tr><td>phy_rx/rtl/code_loop_3.v</td><td>52、87、167–168、246–283、970–1122</td><td>码 NCO 增量、20000 拍积分、C1/C2、Q1.31 截位和一次性相位修正</td></tr><tr><td>phy_rx/rtl/costas_loop_v2.v</td><td>45–46、139–180、209–298、430–446</td><td>sign(I)×Q、40 位积分和相位状态、Radians 输出截位</td></tr><tr><td>phy_rx/rtl/rx_norm.v</td><td>46–61、162–168、484–520、615–617</td><td>80 点跳过、500 点估计、静默超时、250 拍回放间隔和输出缩放</td></tr><tr><td>phy_rx/rtl/fft_cap_3.v</td><td>43、63–65；CAP_WAIT_VAL</td><td>1000 chip / 1024 点 FFT、成功后的 100 ms 等待</td></tr><tr><td>phy_rx/rtl/mw_prompt_carrier_rate.v</td><td>60–62</td><td>dot/cross 的 15/16 极点 IIR</td></tr><tr><td>phy_rx/rtl/phy_rx_chn3.v</td><td>170–181、455–494</td><td>独立 Prompt 估计器到码 NCO 的可选辅助路径</td></tr><tr><td>phy_tx/ip/coe/tx_intp20.coe；phy_rx/ip/coe/rx_hb.coe</td><td>完整 COE，由各自 XCI 指定</td><td>201/48 抽头量化系数；RX 与生成 MIF 的对称半区逐项一致</td></tr><tr><td>phy_rx/ip/cap_corr_rom_i_3、cap_corr_rom_q_3</td><td>各 1024 个 16 位 MIF 项</td><td>实际 PN3 的共轭频谱 ROM；未用任意新 PN 替代</td></tr></tbody></table>
+<p>本地仿真工作区：scripts/analysis/extract_fmql_v111_bandwidth.py 提取参数；scripts/analysis/run_fmql_v111_bandwidth.m 运行仿真。输出位于 results/fmql_v111_bandwidth_20261128，包含 MATLAB .fig/.mat、指标 JSON、正弦注入 CSV、日志及源码哈希。公开页面仅包含解释和图片，不发布工程源码、系数快照或 IP。</p>
+<p>格式依据：<a href="https://docs.amd.com/v/u/en-US/pg151-div-gen">AMD Divider Generator PG151</a>（有符号小数输出）；<a href="https://docs.amd.com/v/u/en-US/pg105-cordic">AMD CORDIC PG105</a>（Radians 相位格式）。框架概念参见 <a href="https://www.mathworks.com/help/msblks/ug/model-plls-in-phase-domain.html">MathWorks 相位域 PLL 模型</a>；数值由本工程参数和实际运行生成。</p>
+<h2>9. MATLAB 原始结果图</h2><figure><figcaption>码环：鉴别曲线、闭环幅频和小阶跃</figcaption><a href="04_DLL与解扩/116_FMQL111_码环带宽.png"><img src="04_DLL与解扩/116_FMQL111_码环带宽.png" alt="码环：鉴别曲线、闭环幅频和小阶跃"></a></figure><figure><figcaption>载波环：归一化幅度影响和整数环路正弦注入</figcaption><a href="05_Costas环/117_FMQL111_载波环带宽.png"><img src="05_Costas环/117_FMQL111_载波环带宽.png" alt="载波环：归一化幅度影响和整数环路正弦注入"></a></figure><figure><figcaption>FFT：正确相关峰频偏损失；TX/RX FIR 通带</figcaption><a href="03_FFT捕获/118_FMQL111_捕获频偏响应与滤波带宽.png"><img src="03_FFT捕获/118_FMQL111_捕获频偏响应与滤波带宽.png" alt="FFT：正确相关峰频偏损失；TX/RX FIR 通带"></a></figure><figure><figcaption>信号时间、处理时间及载波辅助估计器</figcaption><a href="07_双向时隙与接口/119_FMQL111_环路时间轴与辅助估计.png"><img src="07_双向时隙与接口/119_FMQL111_环路时间轴与辅助估计.png" alt="信号时间、处理时间及载波辅助估计器"></a></figure></main></html>
