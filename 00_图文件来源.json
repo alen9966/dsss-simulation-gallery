@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-28",
-  "copied_files": 198,
+  "date": "2026-11-30",
+  "copied_files": 210,
   "original_files_preserved": true,
   "files": [
     {
@@ -6075,6 +6075,158 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：实际PN3、201/48抽头FIR的时变时延波形窗口；只补偿载波后仍有码相位漂移。相关估计精度仅为无噪声模型核对。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。"
+    },
+    {
+      "category": 8,
+      "source": "project/results/fmql_motion_original_20261130/full_chain_revision_20261130/frame_segment_acceptance.png",
+      "filename": "122_FMQL111_帧头识别与载荷恢复_RTL片段.png",
+      "status": "实际 RTL 片段：正反帧头恢复100字节；错误帧头拒绝；完整运动链未验收",
+      "note": "35字节A5为训练前导，原接收器单独匹配64位帧头及其反码。结果只覆盖帧识别、极性校正、字节恢复和帧尾。未覆盖FFT捕获、DLL/Costas、运动信道或双向1ns测时，不代表通信速度/加速度范围。未公开载荷或私有IP。",
+      "requested_module_ids": [
+        "script_fmql_v111_full_chain"
+      ],
+      "relative_path": "08_MATLAB_Simulink_RTL对照/122_FMQL111_帧头识别与载荷恢复_RTL片段.png",
+      "decoded_pixel_sha256": "53303f165e9487895cb5e116535913833c9760e8823438671a3158c620c25c73",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_full_chain",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：35字节A5为训练前导，原接收器单独匹配64位帧头及其反码。结果只覆盖帧识别、极性校正、字节恢复和帧尾。未覆盖FFT捕获、DLL/Costas、运动信道或双向1ns测时，不代表通信速度/加速度范围。未公开载荷或私有IP。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/final-1.png",
+      "filename": "80_新成果待归类_final-1_deff1aff.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_final-1_deff1aff.png",
+      "decoded_pixel_sha256": "32805adfd671af6a8bea834caea831ff463106a5093e099477f89f9867d383f5",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/final-2.png",
+      "filename": "80_新成果待归类_final-2_611d3929.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_final-2_611d3929.png",
+      "decoded_pixel_sha256": "6b961485ded5bee620f647b16d8e10d3efc5c9a3f1df2f127d862fadf074eb35",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/final-3.png",
+      "filename": "80_新成果待归类_final-3_7c5b588a.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_final-3_7c5b588a.png",
+      "decoded_pixel_sha256": "df74408e887d6fecc5101f5230b8c16893698c9a832112c6536fffe8b7f68fca",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/final-4.png",
+      "filename": "80_新成果待归类_final-4_0ca1eba3.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_final-4_0ca1eba3.png",
+      "decoded_pixel_sha256": "2a2d7aa3c032031343bf9d65374217dc9e37cf4752b25df6ab36e394bbc34b6a",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-1.png",
+      "filename": "80_新成果待归类_page-1_0c24bcf8.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-1_0c24bcf8.png",
+      "decoded_pixel_sha256": "542f48d3e50212325b7a7f7f0a3addc2477347f248504c54baced90542b034bf",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-2.png",
+      "filename": "80_新成果待归类_page-2_539cd1ac.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-2_539cd1ac.png",
+      "decoded_pixel_sha256": "7a3ca8017b1aa20599a54894add4450a4f0fe2c82442f126e458c33576815fb1",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-3.png",
+      "filename": "80_新成果待归类_page-3_c0b3b876.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-3_c0b3b876.png",
+      "decoded_pixel_sha256": "27fb4a1d3ba2baec785495ba894899f7482b99ff81d7ba21a8d1ec34cb4105ec",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-4.png",
+      "filename": "80_新成果待归类_page-4_8ff88e1e.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-4_8ff88e1e.png",
+      "decoded_pixel_sha256": "57fb34c9e315e1565b44d8d339d4f73e114b4022b9bf0c5ba264adaa1d4de609",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-5.png",
+      "filename": "80_新成果待归类_page-5_dd1557ac.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-5_dd1557ac.png",
+      "decoded_pixel_sha256": "6ccc212c5c4d3c6e5b6b2ebf42f64782ae4ddd639f886a4d092abce8fdfad992",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-6.png",
+      "filename": "80_新成果待归类_page-6_379faffa.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-6_379faffa.png",
+      "decoded_pixel_sha256": "3f61d9d96bc5a662c733e0da7d339bd3d3425a113af736d4128f6c82e5d0d653",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
+    },
+    {
+      "category": 0,
+      "source": "project/results/fmql_motion_original_20261130/report/qa/page-7.png",
+      "filename": "80_新成果待归类_page-7_89908978.png",
+      "status": "待确认",
+      "note": "自动发现的新仿真图；请在simulation_figure_registry.json补充分类、场景及验证范围。",
+      "relative_path": "00_导航与方案说明/80_新成果待归类_page-7_89908978.png",
+      "decoded_pixel_sha256": "500562fb65b9a2ad8a56c06bcb1e849e468e8c7d6e1730e3c191d47d6b318858",
+      "module_refs": [],
+      "panel_map": [],
+      "provenance": "待补充图与模块对应关系。"
     }
   ]
 }
