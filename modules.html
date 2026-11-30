@@ -847,6 +847,38 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 <li><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/123_FMQL111_%E8%BF%90%E5%8A%A8%E6%B3%A2%E5%BD%A2%E6%8D%95%E8%8E%B7%E8%B7%9F%E8%B8%AA%E4%B8%8E%E5%8E%9FRTL%E8%A7%A3%E5%B8%A7_PS%E6%A0%A1%E9%AA%8C.png">123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/fast_wave_link/run_fast_wave_link.m；results/fmql_motion_original_20261130/frame_wave_replay/replay.py；results/fmql_motion_original_20261130/fast_ps_link/validate_frame.py</p>
 </details></article>
+<article id="script_fmql_v111_motion_matrix"><h3>FMQL v1.1.1 径向速度与加速度组合</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>固定发送帧和接收环路，每个运动工况执行一次单径波形生成，并对同一波形执行两种载波初始化。比较 PN 捕获、帧头和 100 字节恢复。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>MATLAB 浮点接收链，射频载波 2.8 GHz。单帧、无噪声、无多径。图中窗口仅覆盖测试的离散组合。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/124_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E7%B2%97%E9%A2%91%E5%81%8F%E6%A0%A1%E6%AD%A3_75%E7%BB%84%E9%80%9A%E4%BF%A1.png">124_FMQL111_速度加速度与粗频偏校正_75组通信.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/wave_matrix_runs/run_wave_matrix.m；results/fmql_motion_original_20261130/fast_wave_link/fmql_functional_receive.m；results/fmql_motion_original_20261130/motion_matrix_summary/plot_communication.py</p>
+</details></article>
+<article id="script_fmql_v111_ps_motion_bias"><h3>FMQL v1.1.1 原 PS 双向码测时的运动偏差</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>将恒加速度轨迹的理想上下行码观测交给原 PS 配对和钟差计算。对照设定的已知钟差。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>观测中心相隔 100 ms 为本次试验假设。实际收发时间、波形测量误差及硬件延迟需另行验证。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/125_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E9%92%9F%E5%B7%AE_299%E7%BB%84%E7%90%86%E6%83%B3%E8%A7%82%E6%B5%8B.png">125_FMQL111_速度加速度与钟差_299组理想观测.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/timing_matrix_runs/run_motion_timing.py；results/fmql_motion_original_20261130/motion_matrix_summary/plot_timing.py</p>
+</details></article>
+<article id="script_fmql_v111_wave_clock"><h3>FMQL v1.1.1 双向波形码延迟与原 PS 钟差</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>两向各自从原帧生成波形，分别执行盲捕获与跟踪。从接收机估计的码位置提取延迟并送原 PS 配对和计算钟差。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>两向发送相同已知载荷，观测中心名义相隔 100 ms。未走原 PL 时间戳或实际从站应答调度。误差保留静态残差。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/126_FMQL111_%E5%8F%8C%E5%90%91%E6%B3%A2%E5%BD%A2%E7%A0%81%E5%BB%B6%E8%BF%9F%E4%B8%8E%E5%8E%9FPS%E9%92%9F%E5%B7%AE_7%E7%BB%84%E6%8A%BD%E9%AA%8C.png">126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/timing_matrix_runs/run_wave_timing.m；results/fmql_motion_original_20261130/timing_matrix_runs/reduce_wave_timing.py</p>
+</details></article>
+<article id="script_fmql_v111_motion_rtl_backend"><h3>FMQL v1.1.1 运动波形与原 RTL 接收后端</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>用 MATLAB 波形接收机解扩的 Prompt 驱动原 RTL 归一化、Costas、判决与解帧，完整帧进入原 PS 进行协议校验。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>解扩前端使用功能模型，原 RTL 后端使用压缩的输入符号间隔。仅核对所列工况的帧交付。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/127_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%BB%A3%E8%A1%A8%E5%B7%A5%E5%86%B5_%E5%8E%9FRTL%E6%8E%A5%E6%94%B6%E5%90%8E%E7%AB%AF.png">127_FMQL111_速度加速度代表工况_原RTL接收后端.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/backend_matrix_runs/run_case.py；results/fmql_motion_original_20261130/backend_matrix_runs/summarize.py</p>
+</details></article>
 <h2 id="group-official">E · 官方 AD9361 器件收发台架</h2>
 <p class="groupnote">模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。</p>
 <section class="model-diagram" id="diagram-official"><h3>实际 Simulink 模型框图</h3><p>models/dsss_ad9361_official.slx实际顶层，由MATLAB直接导出；入口open_ad9361_simulink.m，独立构建器build_ad9361_official_simulink.m。默认100ms/70km：148字节在12.5kbps下占94.72ms，另含约233.495us传播时间。waveform模式2ms/70km供波形观察；smoke模式20us/零距离仅做数值回归。功能级组帧/PN1000/FIR201/抽取及量化预生成50MSPS输入，连接官方AD9361 TX FIR/HB/DAC/RF、RF路径Delay/Gain、官方RX RF/ADC/HB/FIR，输出TX/RX Scope、officialRx和Simulation_Time。DAC200MHz/ADC400MHz，RF2GHz，理想公共LO，固定幅度衰减1e-4(-80dB)；70km传播在200MSPS路径取整为46699点，距离与StopTime独立。模拟带宽8/12.5MHz为候选规格，器件噪声非线性未实物标定；无外加AWGN/多径/衰落/独立铷钟。Scope使用1ms Scroll累计时间窗口及有界显示历史，进度每1ms记录；完整源数据在运行初始化时生成，不重复播放保存的12000点预览。新进程20us回归1001点与已验证脚本I/Q最大差值0；100ms初始化5,008,000输入点通过。100ms是已保存配置，不等于长时运行或完整载荷验收；2ms/70km实际计算得到100001点、到达前后RMS分别27.7102/120.3938码值；重验绘图通过。台架无在线DLL/Costas/解帧，完整通信功能参考仍为dsss_ad9361_link.mdl；非真实RTL/实板/测时精度证明。原始三模型保留；公开仅顶层图与说明，不发布官方模型/IP。 当前用户确认条件已于2026-10-16改为1.055GHz、10MHz参考、≤5km；本图仍保留2026-10-15的2GHz/70km条件，不能当成新场景验证，见field_environment.html。</p><div class="diagram-toolbar"><button type="button" data-diagram="official" data-zoom="1">适合宽度</button><button type="button" data-diagram="official" data-zoom="2">放大 2 倍</button><button type="button" data-diagram="official" data-zoom="3">放大 3 倍</button><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" target="_blank" rel="noopener">打开高清原图 / 下载</a></div><p class="note">放大后可横向滚动查看。模型中的S-function内部算法解释见各模块卡片。</p><div class="diagram-viewport"><img id="image-official" loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" alt="E · 官方 AD9361 器件收发台架实际模块及连线"></div></section>
@@ -1727,5 +1759,13 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <details><summary>122_FMQL111_帧头识别与载荷恢复_RTL片段.png</summary><p>已按登记信息关联模块；具体场景及信号说明：35字节A5为训练前导，原接收器单独匹配64位帧头及其反码。结果只覆盖帧识别、极性校正、字节恢复和帧尾。未覆盖FFT捕获、DLL/Costas、运动信道或双向1ns测时，不代表通信速度/加速度范围。未公开载荷或私有IP。</p>
 </details>
 <details><summary>123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png</summary><p>已按登记信息关联模块；具体场景及信号说明：移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。</p>
+</details>
+<details><summary>124_FMQL111_速度加速度与粗频偏校正_75组通信.png</summary><p>已按登记信息关联模块；具体场景及信号说明：通过须唯一 64 位帧头、完整 100 字节且逐位正确。75 组均捕获 PN。逐个回放全部 92 个完整载荷到原 PS，其中 91 个逐位一致且协议接受。每项单帧、固定初相，未统计误帧率。</p>
+</details>
+<details><summary>125_FMQL111_速度加速度与钟差_299组理想观测.png</summary><p>已按登记信息关联模块；具体场景及信号说明：运动信道单项偏差。观测理想且不含波形测码、标定和硬件误差。速度正方向为远离，加速度正方向为径向速度增加。</p>
+</details>
+<details><summary>126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png</summary><p>已按登记信息关联模块；具体场景及信号说明：保留静态残差。+20 km/h 匀速时理想观测输出偏差 +0.926 ns，波形提取后为 +1.047 ns。波形无噪声无多径，未运行板上 PL 时间戳与实际回帧调度。</p>
+</details>
+<details><summary>127_FMQL111_速度加速度代表工况_原RTL接收后端.png</summary><p>已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。</p>
 </details>
 <script>document.querySelectorAll('[data-diagram][data-zoom]').forEach(button=>button.addEventListener('click',()=>{const image=document.getElementById('image-'+button.dataset.diagram);image.style.width=(100*Number(button.dataset.zoom))+'%';}));</script></main></html>

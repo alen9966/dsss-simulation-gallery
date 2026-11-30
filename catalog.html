@@ -81,6 +81,10 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <option value="script_fmql_v111_doppler">FMQL v1.1.1：射频、中频与基带多普勒</option>
 <option value="script_fmql_v111_full_chain">FMQL v1.1.1：原 RTL 全链接入与分段验收</option>
 <option value="script_fmql_v111_hybrid_rx">FMQL v1.1.1 单向运动通信联合仿真</option>
+<option value="script_fmql_v111_motion_matrix">FMQL v1.1.1 径向速度与加速度组合</option>
+<option value="script_fmql_v111_ps_motion_bias">FMQL v1.1.1 原 PS 双向码测时的运动偏差</option>
+<option value="script_fmql_v111_wave_clock">FMQL v1.1.1 双向波形码延迟与原 PS 钟差</option>
+<option value="script_fmql_v111_motion_rtl_backend">FMQL v1.1.1 运动波形与原 RTL 接收后端</option>
 </select> <a id="module-help" href="modules.html">查看模块说明</a><p id="filter-count">显示全部图片</p></div>
 <section data-category="0" id="c0"><h2>00_导航与方案说明</h2><p class="note">迁移主线、实际模型图、导航入口与历史方案框图；不同图的来源和验证范围见各自图注。</p><div class="grid">
 <article data-era="historical" data-modules="script_ui"><span class="badge old">历史参考</span><h3>90_旧中频_参数界面.png</h3><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" target="_blank"><img loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" alt="90_旧中频_参数界面.png"></a><p>历史界面截图，不表示当前运行状态。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -1137,6 +1141,10 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <li><a href="modules.html#script_fmql_v111_hybrid_rx">FMQL v1.1.1 单向运动通信联合仿真</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。</p>
 </details></article>
+<article data-era="current" data-modules="script_fmql_v111_motion_rtl_backend"><span class="badge">实际 RTL 后端片段，运动波形经功能模型解扩。</span><h3>127_FMQL111_速度加速度代表工况_原RTL接收后端.png</h3><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/127_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%BB%A3%E8%A1%A8%E5%B7%A5%E5%86%B5_%E5%8E%9FRTL%E6%8E%A5%E6%94%B6%E5%90%8E%E7%AB%AF.png" target="_blank"><img loading="lazy" src="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/127_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%BB%A3%E8%A1%A8%E5%B7%A5%E5%86%B5_%E5%8E%9FRTL%E6%8E%A5%E6%94%B6%E5%90%8E%E7%AB%AF.png" alt="127_FMQL111_速度加速度代表工况_原RTL接收后端.png"></a><p>外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_motion_rtl_backend">FMQL v1.1.1 运动波形与原 RTL 接收后端</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。</p>
+</details></article>
 </div></section>
 <section data-category="9" id="c9"><h2>09_无线性能与鲁棒性</h2><p class="note">当前MATLAB可视化参数探索：自定义FIR、Costas、码率与信道；与历史旧方案场景分开。功能探索不等于真实RTL或70km无线性能验收。</p><div class="grid">
 <article data-era="historical" data-modules="script_link"><span class="badge old">历史参考</span><h3>90_旧方案_无噪声70km.png</h3><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E6%97%A0%E5%99%AA%E5%A3%B070km.png" target="_blank"><img loading="lazy" src="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E6%97%A0%E5%99%AA%E5%A3%B070km.png" alt="90_旧方案_无噪声70km.png"></a><p>旧信道/接口模型及假设，不是AD9361新板无线性能验收。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -1278,6 +1286,10 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <li><a href="modules.html#script_fmql_v111_doppler">FMQL v1.1.1：射频、中频与基带多普勒</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：实际PN3、201/48抽头FIR的时变时延波形窗口；只补偿载波后仍有码相位漂移。相关估计精度仅为无噪声模型核对。 无噪声单径、恒定数据PN，未运行DLL/Costas或完整帧验收。详见fmql_v111_doppler.html。</p>
 </details></article>
+<article data-era="current" data-modules="script_fmql_v111_motion_matrix"><span class="badge">浮点波形通信仿真，75 组运动各运行两次。</span><h3>124_FMQL111_速度加速度与粗频偏校正_75组通信.png</h3><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/124_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E7%B2%97%E9%A2%91%E5%81%8F%E6%A0%A1%E6%AD%A3_75%E7%BB%84%E9%80%9A%E4%BF%A1.png" target="_blank"><img loading="lazy" src="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/124_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E7%B2%97%E9%A2%91%E5%81%8F%E6%A0%A1%E6%AD%A3_75%E7%BB%84%E9%80%9A%E4%BF%A1.png" alt="124_FMQL111_速度加速度与粗频偏校正_75组通信.png"></a><p>通过须唯一 64 位帧头、完整 100 字节且逐位正确。75 组均捕获 PN。逐个回放全部 92 个完整载荷到原 PS，其中 91 个逐位一致且协议接受。每项单帧、固定初相，未统计误帧率。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_motion_matrix">FMQL v1.1.1 径向速度与加速度组合</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：通过须唯一 64 位帧头、完整 100 字节且逐位正确。75 组均捕获 PN。逐个回放全部 92 个完整载荷到原 PS，其中 91 个逐位一致且协议接受。每项单帧、固定初相，未统计误帧率。</p>
+</details></article>
 </div></section>
 <section data-category="10" id="c10"><h2>10_双向时间比对</h2><p class="note">新增100字节报文/CRC及合成四时标延迟补偿图；历史示意另标注，仍无标定后的可用硬件钟差。</p><div class="grid">
 <article data-era="historical" data-modules="script_time"><span class="badge old">历史参考</span><h3>90_旧方案_四时间戳交换示意.png</h3><a href="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E5%9B%9B%E6%97%B6%E9%97%B4%E6%88%B3%E4%BA%A4%E6%8D%A2%E7%A4%BA%E6%84%8F.png" target="_blank"><img loading="lazy" src="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E5%9B%9B%E6%97%B6%E9%97%B4%E6%88%B3%E4%BA%A4%E6%8D%A2%E7%A4%BA%E6%84%8F.png" alt="90_旧方案_四时间戳交换示意.png"></a><p>示意图，不证明当前RTL已实现时间戳绑定或已标定钟差。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -1308,6 +1320,14 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <li><a href="modules.html#ad_dll">04 接收同步：FFT捕获、DLL与DSSS解扩</a>：登记的新图对应模块；场景及信号说明见图注</li>
 <li><a href="modules.html#ad_costas">05 载波同步：归一化与Costas环</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：固定随机种子功能实验：70 km传播、实际输入SNR 12.52 dB、80 ns/0.32幅度/115度复回波、35 ps采样白抖动、3 ps/sqrt(s)慢游、相噪和35 Hz附加CFO同时作用。接收端串入功能DLL和整数Costas；捕获峰0.943，16字节载荷BER=0，DLL稳态码相位修正波动RMS 0.0153 ns。采样抖动通过分数插值实现；结果不是完整RTL逐拍、AD9361孔径抖动实测或70 km外场验收。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_ps_motion_bias"><span class="badge">原 PS 码测时分支，输入为 299 组轨迹生成的理想上下行观测。</span><h3>125_FMQL111_速度加速度与钟差_299组理想观测.png</h3><a href="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/125_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E9%92%9F%E5%B7%AE_299%E7%BB%84%E7%90%86%E6%83%B3%E8%A7%82%E6%B5%8B.png" target="_blank"><img loading="lazy" src="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/125_FMQL111_%E9%80%9F%E5%BA%A6%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%B8%8E%E9%92%9F%E5%B7%AE_299%E7%BB%84%E7%90%86%E6%83%B3%E8%A7%82%E6%B5%8B.png" alt="125_FMQL111_速度加速度与钟差_299组理想观测.png"></a><p>运动信道单项偏差。观测理想且不含波形测码、标定和硬件误差。速度正方向为远离，加速度正方向为径向速度增加。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_ps_motion_bias">FMQL v1.1.1 原 PS 双向码测时的运动偏差</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：运动信道单项偏差。观测理想且不含波形测码、标定和硬件误差。速度正方向为远离，加速度正方向为径向速度增加。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_wave_clock"><span class="badge">双向波形功能仿真与原 PS 码测时，14 帧核对。</span><h3>126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png</h3><a href="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/126_FMQL111_%E5%8F%8C%E5%90%91%E6%B3%A2%E5%BD%A2%E7%A0%81%E5%BB%B6%E8%BF%9F%E4%B8%8E%E5%8E%9FPS%E9%92%9F%E5%B7%AE_7%E7%BB%84%E6%8A%BD%E9%AA%8C.png" target="_blank"><img loading="lazy" src="10_%E5%8F%8C%E5%90%91%E6%97%B6%E9%97%B4%E6%AF%94%E5%AF%B9/126_FMQL111_%E5%8F%8C%E5%90%91%E6%B3%A2%E5%BD%A2%E7%A0%81%E5%BB%B6%E8%BF%9F%E4%B8%8E%E5%8E%9FPS%E9%92%9F%E5%B7%AE_7%E7%BB%84%E6%8A%BD%E9%AA%8C.png" alt="126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png"></a><p>保留静态残差。+20 km/h 匀速时理想观测输出偏差 +0.926 ns，波形提取后为 +1.047 ns。波形无噪声无多径，未运行板上 PL 时间戳与实际回帧调度。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_wave_clock">FMQL v1.1.1 双向波形码延迟与原 PS 钟差</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：保留静态残差。+20 km/h 匀速时理想观测输出偏差 +0.926 ns，波形提取后为 +1.047 ns。波形无噪声无多径，未运行板上 PL 时间戳与实际回帧调度。</p>
 </details></article>
 </div></section>
 <script>

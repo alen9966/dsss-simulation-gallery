@@ -1616,6 +1616,79 @@
       ],
       "logs": "",
       "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_motion_matrix",
+      "title": "FMQL v1.1.1 径向速度与加速度组合",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "固定发送帧和接收环路，每个运动工况执行一次单径波形生成，并对同一波形执行两种载波初始化。比较 PN 捕获、帧头和 100 字节恢复。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "MATLAB 浮点接收链，射频载波 2.8 GHz。单帧、无噪声、无多径。图中窗口仅覆盖测试的离散组合。",
+      "sources": [
+        "results/fmql_motion_original_20261130/wave_matrix_runs/run_wave_matrix.m",
+        "results/fmql_motion_original_20261130/fast_wave_link/fmql_functional_receive.m",
+        "results/fmql_motion_original_20261130/motion_matrix_summary/plot_communication.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_ps_motion_bias",
+      "title": "FMQL v1.1.1 原 PS 双向码测时的运动偏差",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "将恒加速度轨迹的理想上下行码观测交给原 PS 配对和钟差计算。对照设定的已知钟差。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "观测中心相隔 100 ms 为本次试验假设。实际收发时间、波形测量误差及硬件延迟需另行验证。",
+      "sources": [
+        "results/fmql_motion_original_20261130/timing_matrix_runs/run_motion_timing.py",
+        "results/fmql_motion_original_20261130/motion_matrix_summary/plot_timing.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_wave_clock",
+      "title": "FMQL v1.1.1 双向波形码延迟与原 PS 钟差",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "两向各自从原帧生成波形，分别执行盲捕获与跟踪。从接收机估计的码位置提取延迟并送原 PS 配对和计算钟差。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "两向发送相同已知载荷，观测中心名义相隔 100 ms。未走原 PL 时间戳或实际从站应答调度。误差保留静态残差。",
+      "sources": [
+        "results/fmql_motion_original_20261130/timing_matrix_runs/run_wave_timing.m",
+        "results/fmql_motion_original_20261130/timing_matrix_runs/reduce_wave_timing.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_motion_rtl_backend",
+      "title": "FMQL v1.1.1 运动波形与原 RTL 接收后端",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "用 MATLAB 波形接收机解扩的 Prompt 驱动原 RTL 归一化、Costas、判决与解帧，完整帧进入原 PS 进行协议校验。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "解扩前端使用功能模型，原 RTL 后端使用压缩的输入符号间隔。仅核对所列工况的帧交付。",
+      "sources": [
+        "results/fmql_motion_original_20261130/backend_matrix_runs/run_case.py",
+        "results/fmql_motion_original_20261130/backend_matrix_runs/summarize.py"
+      ],
+      "logs": "",
+      "tune": ""
     }
   ],
   "figures": [
@@ -6243,6 +6316,58 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。"
+    },
+    {
+      "relative_path": "09_无线性能与鲁棒性/124_FMQL111_速度加速度与粗频偏校正_75组通信.png",
+      "filename": "124_FMQL111_速度加速度与粗频偏校正_75组通信.png",
+      "status": "浮点波形通信仿真，75 组运动各运行两次。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_motion_matrix",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：通过须唯一 64 位帧头、完整 100 字节且逐位正确。75 组均捕获 PN。逐个回放全部 92 个完整载荷到原 PS，其中 91 个逐位一致且协议接受。每项单帧、固定初相，未统计误帧率。"
+    },
+    {
+      "relative_path": "10_双向时间比对/125_FMQL111_速度加速度与钟差_299组理想观测.png",
+      "filename": "125_FMQL111_速度加速度与钟差_299组理想观测.png",
+      "status": "原 PS 码测时分支，输入为 299 组轨迹生成的理想上下行观测。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_ps_motion_bias",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：运动信道单项偏差。观测理想且不含波形测码、标定和硬件误差。速度正方向为远离，加速度正方向为径向速度增加。"
+    },
+    {
+      "relative_path": "10_双向时间比对/126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png",
+      "filename": "126_FMQL111_双向波形码延迟与原PS钟差_7组抽验.png",
+      "status": "双向波形功能仿真与原 PS 码测时，14 帧核对。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_wave_clock",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：保留静态残差。+20 km/h 匀速时理想观测输出偏差 +0.926 ns，波形提取后为 +1.047 ns。波形无噪声无多径，未运行板上 PL 时间戳与实际回帧调度。"
+    },
+    {
+      "relative_path": "08_MATLAB_Simulink_RTL对照/127_FMQL111_速度加速度代表工况_原RTL接收后端.png",
+      "filename": "127_FMQL111_速度加速度代表工况_原RTL接收后端.png",
+      "status": "实际 RTL 后端片段，运动波形经功能模型解扩。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_motion_rtl_backend",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。"
     }
   ],
   "layout_verification": {
