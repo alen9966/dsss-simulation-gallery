@@ -934,6 +934,18 @@ FMQL v1.1.1：原 RTL 全链接入与分段验收
 实现：results/fmql_motion_original_20261130/tb_frame_segment.v；results/fmql_motion_original_20261130/analyze_link.py
 对应图：08_MATLAB_Simulink_RTL对照/122_FMQL111_帧头识别与载荷恢复_RTL片段.png；登记的新图对应模块；场景及信号说明见图注
 
+FMQL v1.1.1 单向运动通信联合仿真
+
+作用：将原 PL 发送帧用于波形调制、运动信道和接收。将接收模型实际判决的比特交给原 RTL 解帧，由原 PS 函数验帧。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：FFT/DLL/Costas 采用浮点功能模型，理想下变频。每项一帧、无噪声无多径；单向载荷结果仅覆盖列出的工况。
+日志：
+参数：
+实现：results/fmql_motion_original_20261130/fast_wave_link/run_fast_wave_link.m；results/fmql_motion_original_20261130/frame_wave_replay/replay.py；results/fmql_motion_original_20261130/fast_ps_link/validate_frame.py
+对应图：08_MATLAB_Simulink_RTL对照/123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png；登记的新图对应模块；场景及信号说明见图注
+
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
 实际模型框图：00_导航与方案说明/21_官方AD9361_器件收发Simulink模型.png
@@ -1817,3 +1829,6 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：08_MATLAB_Simulink_RTL对照/122_FMQL111_帧头识别与载荷恢复_RTL片段.png
 来源：已按登记信息关联模块；具体场景及信号说明：35字节A5为训练前导，原接收器单独匹配64位帧头及其反码。结果只覆盖帧识别、极性校正、字节恢复和帧尾。未覆盖FFT捕获、DLL/Costas、运动信道或双向1ns测时，不代表通信速度/加速度范围。未公开载荷或私有IP。
+
+图：08_MATLAB_Simulink_RTL对照/123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png
+来源：已按登记信息关联模块；具体场景及信号说明：移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。

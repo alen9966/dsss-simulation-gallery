@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "copied_files": 199,
+  "copied_files": 200,
   "original_files_preserved": true,
   "files": [
     {
@@ -6095,6 +6095,26 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：35字节A5为训练前导，原接收器单独匹配64位帧头及其反码。结果只覆盖帧识别、极性校正、字节恢复和帧尾。未覆盖FFT捕获、DLL/Costas、运动信道或双向1ns测时，不代表通信速度/加速度范围。未公开载荷或私有IP。"
+    },
+    {
+      "category": 8,
+      "source": "project/results/fmql_motion_original_20261130/frame_wave_replay/hybrid_link.png",
+      "filename": "123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png",
+      "status": "联合仿真。波形接收用功能模型，帧识别与串并转换用原 RTL，协议校验用原 PS。",
+      "note": "移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。",
+      "requested_module_ids": [
+        "script_fmql_v111_hybrid_rx"
+      ],
+      "relative_path": "08_MATLAB_Simulink_RTL对照/123_FMQL111_运动波形捕获跟踪与原RTL解帧_PS校验.png",
+      "decoded_pixel_sha256": "a18d21ff10ef82ef941778145c9e0da9381918748bbef80ca7d159f516a9ae3c",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_hybrid_rx",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：移动工况模型在已捕获 PN 时仍可能漏检帧头。增加粗频偏估计的三个运动工况均交付100字节且原PS两级CRC通过。该估计为功能对照，单向试验未输出双向钟差或速度边界。"
     }
   ]
 }
