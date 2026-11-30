@@ -993,6 +993,19 @@ FMQL v1.1.1 运动波形与原 RTL 接收后端
 参数：
 实现：results/fmql_motion_original_20261130/backend_matrix_runs/run_case.py；results/fmql_motion_original_20261130/backend_matrix_runs/summarize.py
 对应图：08_MATLAB_Simulink_RTL对照/127_FMQL111_速度加速度代表工况_原RTL接收后端.png；登记的新图对应模块；场景及信号说明见图注
+对应图：09_无线性能与鲁棒性/128_FMQL111_关闭粗频偏校正的速度与初相条件.png；登记的新图对应模块；场景及信号说明见图注
+
+FMQL v1.1.1 关闭粗频偏校正后的载荷判决
+
+作用：比较固定初相的径向速度与加速度扫描、匀速的载波初相扫描，并以原接收后端复核代表点。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：主矩阵为无噪声、单径、单帧 MATLAB 功能链。原 RTL 部分使用功能模型解扩波形，后端压缩节拍。无实飞数据。
+日志：
+参数：
+实现：results/fmql_motion_original_20261130/coarse_off_speed/run_fixed_phase.m；results/fmql_motion_original_20261130/coarse_off_phase/run_phase_sweep.m；results/fmql_motion_original_20261130/coarse_off_rtl/run_unaided_rtl.py
+对应图：09_无线性能与鲁棒性/128_FMQL111_关闭粗频偏校正的速度与初相条件.png；登记的新图对应模块；场景及信号说明见图注
 
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
@@ -1892,3 +1905,6 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：08_MATLAB_Simulink_RTL对照/127_FMQL111_速度加速度代表工况_原RTL接收后端.png
 来源：已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。 6 组完整帧逐位一致且原 PS 校验通过。静止起步 +60 g 时浮点接收机漏检帧头，同一组 Prompt 接入原 RTL 后端恢复 100 字节。
+
+图：09_无线性能与鲁棒性/128_FMQL111_关闭粗频偏校正的速度与初相条件.png
+来源：已按登记信息关联模块；具体场景及信号说明：固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "copied_files": 204,
+  "copied_files": 205,
   "original_files_preserved": true,
   "files": [
     {
@@ -6195,6 +6195,31 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。 6 组完整帧逐位一致且原 PS 校验通过。静止起步 +60 g 时浮点接收机漏检帧头，同一组 Prompt 接入原 RTL 后端恢复 100 字节。"
+    },
+    {
+      "category": 9,
+      "source": "project/results/fmql_motion_original_20261130/coarse_off_summary/unaided_conditions.png",
+      "filename": "128_FMQL111_关闭粗频偏校正的速度与初相条件.png",
+      "status": "关闭粗频偏校正的波形通信仿真，并列四组原 RTL 后端复核。",
+      "note": "固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。",
+      "requested_module_ids": [
+        "script_fmql_v111_unaided",
+        "script_fmql_v111_motion_rtl_backend"
+      ],
+      "relative_path": "09_无线性能与鲁棒性/128_FMQL111_关闭粗频偏校正的速度与初相条件.png",
+      "decoded_pixel_sha256": "1aefbaa15938bce55e51fb9bc31bb2842fceb3c89107d3b2c324759a05640395",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_unaided",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        },
+        {
+          "id": "script_fmql_v111_motion_rtl_backend",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。"
     }
   ]
 }
