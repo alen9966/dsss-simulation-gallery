@@ -90,6 +90,7 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <option value="script_fmql_v111_orbit_rx">FMQL v1.1.1 盘旋窗口的浮点波形接收</option>
 <option value="script_fmql_v111_orbit_slots">FMQL v1.1.1 盘旋一圈分时接收</option>
 <option value="script_fmql_v111_orbit_rtl">FMQL v1.1.1 盘旋样点的原 RTL 后端复核</option>
+<option value="script_fmql_v111_orbit_acq">FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量</option>
 </select> <a id="module-help" href="modules.html">查看模块说明</a><p id="filter-count">显示全部图片</p></div>
 <section data-category="0" id="c0"><h2>00_导航与方案说明</h2><p class="note">迁移主线、实际模型图、导航入口与历史方案框图；不同图的来源和验证范围见各自图注。</p><div class="grid">
 <article data-era="historical" data-modules="script_ui"><span class="badge old">历史参考</span><h3>90_旧中频_参数界面.png</h3><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" target="_blank"><img loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" alt="90_旧中频_参数界面.png"></a><p>历史界面截图，不表示当前运行状态。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -390,6 +391,10 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <article data-era="current" data-modules="script_fmql_v111_bandwidth"><span class="badge">功能仿真：FMQL v1.1.1 / 250 MHz 中频源码参数</span><h3>118_FMQL111_捕获频偏响应与滤波带宽.png</h3><a href="03_FFT%E6%8D%95%E8%8E%B7/118_FMQL111_%E6%8D%95%E8%8E%B7%E9%A2%91%E5%81%8F%E5%93%8D%E5%BA%94%E4%B8%8E%E6%BB%A4%E6%B3%A2%E5%B8%A6%E5%AE%BD.png" target="_blank"><img loading="lazy" src="03_FFT%E6%8D%95%E8%8E%B7/118_FMQL111_%E6%8D%95%E8%8E%B7%E9%A2%91%E5%81%8F%E5%93%8D%E5%BA%94%E4%B8%8E%E6%BB%A4%E6%B3%A2%E5%B8%A6%E5%AE%BD.png" alt="118_FMQL111_捕获频偏响应与滤波带宽.png"></a><p>真实 PN3 ROM 的无噪声正确峰频偏损失，20 个抽样相位；非捕获概率；附实际 COE 滤波响应。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
 <li><a href="modules.html#script_fmql_v111_bandwidth">FMQL v1.1.1：捕获频偏响应与闭环带宽</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：真实 PN3 ROM 的无噪声正确峰频偏损失，20 个抽样相位；非捕获概率；附实际 COE 滤波响应。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_orbit_acq"><span class="badge">57 次无噪声单径 PN 捕获，均在首个窗口成功。</span><h3>132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png</h3><a href="03_FFT%E6%8D%95%E8%8E%B7/132_FMQL111_%E7%9B%98%E6%97%8B57%E6%A7%BD_PN%E6%8D%95%E8%8E%B7%E6%97%B6%E9%97%B4%E4%B8%8E%E5%B3%B0%E5%80%BC%E8%A3%95%E9%87%8F.png" target="_blank"><img loading="lazy" src="03_FFT%E6%8D%95%E8%8E%B7/132_FMQL111_%E7%9B%98%E6%97%8B57%E6%A7%BD_PN%E6%8D%95%E8%8E%B7%E6%97%B6%E9%97%B4%E4%B8%8E%E5%B3%B0%E5%80%BC%E8%A3%95%E9%87%8F.png" alt="132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png"></a><p>首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_orbit_acq">FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。</p>
 </details></article>
 </div></section>
 <section data-category="4" id="c4"><h2>04_DLL与解扩</h2><p class="note">新增功能Early/Prompt/Late、鉴别误差、采样偏移和星座独立图；功能DLL与原始raw32 RTL系数/轨迹仍须区分。</p><div class="grid">

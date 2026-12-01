@@ -1780,6 +1780,25 @@
       ],
       "logs": "",
       "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_orbit_acq",
+      "title": "FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "从 57 个时隙的波形捕获结果和首个 Prompt 位置核对首窗收满的时间、归一化主峰和主峰对次峰的幅度比。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "功能仿真取 50 MSPS 样点，时隙的传播时延由槽首斜距换算，未测得 FPGA 实际捕获延迟或带噪声捕获概率。",
+      "sources": [
+        "results/fmql_orbit_20261201/slots/plot_pn_acquisition_time.py",
+        "results/fmql_orbit_20261201/slots/run_slot_sweep.py",
+        "results/fmql_motion_original_20261130/fast_wave_link/fmql_functional_receive.m"
+      ],
+      "logs": "",
+      "tune": ""
     }
   ],
   "figures": [
@@ -6519,6 +6538,19 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。"
+    },
+    {
+      "relative_path": "03_FFT捕获/132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png",
+      "filename": "132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png",
+      "status": "57 次无噪声单径 PN 捕获，均在首个窗口成功。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_orbit_acq",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。"
     }
   ],
   "layout_verification": {
