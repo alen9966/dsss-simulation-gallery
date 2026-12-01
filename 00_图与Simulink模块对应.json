@@ -1818,6 +1818,44 @@
       ],
       "logs": "",
       "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_slot_pair",
+      "title": "FMQL v1.1.1 机载主站和地站的成对时隙",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "对两个方向分别做 PN 捕获与载荷回放，按整秒匹配两次测试；机发地收方向按发射时刻解算路程。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "每秒抽测两个时隙。理想单径、无噪声、共同标称时钟及相同测试载荷，未包含实板双向 PS 调度。",
+      "sources": [
+        "results/fmql_orbit_20261201/dynamic_receiver_guide/lab/run_ground_rx.m",
+        "results/fmql_orbit_20261201/slots/run_slot_sweep.py",
+        "results/fmql_orbit_20261201/carrier_pullin_no_coarse/replay_pullin.py",
+        "results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_costas_grid",
+      "title": "FMQL v1.1.1 独立载波环频偏和初相扫描",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "按三档频率斜率及二十四种初相，逐位核对已知位置帧头与载荷，并按每个符号的鉴相和频率残差另行评分。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "独立理想单位复 Prompt、无噪，离散频偏、初相和斜率；未包含空口、基带样点、码环与盲帧头搜索。",
+      "sources": [
+        "results/fmql_orbit_20261201/dynamic_receiver_guide/lab/sweep_costas.py",
+        "results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py"
+      ],
+      "logs": "",
+      "tune": ""
     }
   ],
   "figures": [
@@ -6587,6 +6625,32 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。"
+    },
+    {
+      "relative_path": "07_双向时隙与接口/134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png",
+      "filename": "134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png",
+      "status": "双向收帧功能仿真。机载主站和地面从站每秒各接收一帧，分别核对 57 次。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_slot_pair",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：使用同一 100 字节已知载荷，经原系数和加宽载波环分别核对。两个方向均在所选 57 次完成 PN 捕获。每秒仅抽测这两槽，理想单径无噪声及相同标称时钟。图中误差是载荷期单向码时延观测，未验证整机 PS 调度、实时回包及两站钟差。"
+    },
+    {
+      "relative_path": "05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png",
+      "filename": "135_FMQL111_独立Costas_初始频偏网格和残差边界.png",
+      "status": "独立载波环双精度网格。每个初始频偏覆盖 24 个初相及 3 个频率斜率。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_costas_grid",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。"
     }
   ],
   "layout_verification": {

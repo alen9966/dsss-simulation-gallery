@@ -1080,6 +1080,30 @@ FMQL v1.1.1 关闭粗校的 Costas 系数对照
 实现：results/fmql_orbit_20261201/carrier_pullin_no_coarse/export_pullin_prompts.m；results/fmql_orbit_20261201/carrier_pullin_no_coarse/replay_pullin.py；results/fmql_orbit_20261201/carrier_pullin_no_coarse/run_rtl_fixed8.py
 对应图：05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png；登记的新图对应模块；场景及信号说明见图注
 
+FMQL v1.1.1 机载主站和地站的成对时隙
+
+作用：对两个方向分别做 PN 捕获与载荷回放，按整秒匹配两次测试；机发地收方向按发射时刻解算路程。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：每秒抽测两个时隙。理想单径、无噪声、共同标称时钟及相同测试载荷，未包含实板双向 PS 调度。
+日志：
+参数：
+实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/run_ground_rx.m；results/fmql_orbit_20261201/slots/run_slot_sweep.py；results/fmql_orbit_20261201/carrier_pullin_no_coarse/replay_pullin.py；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py
+对应图：07_双向时隙与接口/134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png；登记的新图对应模块；场景及信号说明见图注
+
+FMQL v1.1.1 独立载波环频偏和初相扫描
+
+作用：按三档频率斜率及二十四种初相，逐位核对已知位置帧头与载荷，并按每个符号的鉴相和频率残差另行评分。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：独立理想单位复 Prompt、无噪，离散频偏、初相和斜率；未包含空口、基带样点、码环与盲帧头搜索。
+日志：
+参数：
+实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/sweep_costas.py；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py
+对应图：05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png；登记的新图对应模块；场景及信号说明见图注
+
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
 实际模型框图：00_导航与方案说明/21_官方AD9361_器件收发Simulink模型.png
@@ -1996,3 +2020,9 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png
 来源：已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。
+
+图：07_双向时隙与接口/134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png
+来源：已按登记信息关联模块；具体场景及信号说明：使用同一 100 字节已知载荷，经原系数和加宽载波环分别核对。两个方向均在所选 57 次完成 PN 捕获。每秒仅抽测这两槽，理想单径无噪声及相同标称时钟。图中误差是载荷期单向码时延观测，未验证整机 PS 调度、实时回包及两站钟差。
+
+图：05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png
+来源：已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。

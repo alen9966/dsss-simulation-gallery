@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "copied_files": 210,
+  "copied_files": 212,
   "original_files_preserved": true,
   "files": [
     {
@@ -6330,6 +6330,46 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。"
+    },
+    {
+      "category": 7,
+      "source": "project/results/fmql_orbit_20261201/dynamic_receiver_guide/lab/orbit_both_directions.png",
+      "filename": "134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png",
+      "status": "双向收帧功能仿真。机载主站和地面从站每秒各接收一帧，分别核对 57 次。",
+      "note": "使用同一 100 字节已知载荷，经原系数和加宽载波环分别核对。两个方向均在所选 57 次完成 PN 捕获。每秒仅抽测这两槽，理想单径无噪声及相同标称时钟。图中误差是载荷期单向码时延观测，未验证整机 PS 调度、实时回包及两站钟差。",
+      "requested_module_ids": [
+        "script_fmql_v111_slot_pair"
+      ],
+      "relative_path": "07_双向时隙与接口/134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png",
+      "decoded_pixel_sha256": "a47fabb735ca1c992b3e83147adb722152811f804847fe242e5d476f84443962",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_slot_pair",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：使用同一 100 字节已知载荷，经原系数和加宽载波环分别核对。两个方向均在所选 57 次完成 PN 捕获。每秒仅抽测这两槽，理想单径无噪声及相同标称时钟。图中误差是载荷期单向码时延观测，未验证整机 PS 调度、实时回包及两站钟差。"
+    },
+    {
+      "category": 5,
+      "source": "project/results/fmql_orbit_20261201/dynamic_receiver_guide/lab/costas_grid_limits.png",
+      "filename": "135_FMQL111_独立Costas_初始频偏网格和残差边界.png",
+      "status": "独立载波环双精度网格。每个初始频偏覆盖 24 个初相及 3 个频率斜率。",
+      "note": "通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。",
+      "requested_module_ids": [
+        "script_fmql_v111_costas_grid"
+      ],
+      "relative_path": "05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png",
+      "decoded_pixel_sha256": "2d0310b48d8c80c1d2cc2bd9260cf9620103259b30a7b46258f285cb20983de3",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_costas_grid",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。"
     }
   ]
 }
