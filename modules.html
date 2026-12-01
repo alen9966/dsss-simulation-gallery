@@ -918,6 +918,7 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 </table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>后端仿真使用压缩节拍。代表点通过仅覆盖相应的实际 RTL 片段。</p>
 <p><strong>对应图：</strong></p><ul class="figlinks">
 <li><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/131_FMQL111_%E7%9B%98%E6%97%8B%E4%B8%80%E5%9C%88%E5%88%86%E6%97%B6%E6%8E%A5%E6%94%B6%E4%B8%8E%E5%8E%9FRTL%E5%90%8E%E7%AB%AF%E6%8A%BD%E6%9F%A5.png">131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="05_Costas%E7%8E%AF/133_FMQL111_%E5%85%B3%E9%97%AD%E7%B2%97%E6%A0%A1_Costas%E7%B3%BB%E6%95%B0%E4%B8%8E%E7%9B%98%E6%97%8B%E6%94%B6%E5%B8%A7.png">133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/rtl_check/run_orbit_rtl.py</p>
 </details></article>
 <article id="script_fmql_v111_orbit_acq"><h3>FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量</h3>
@@ -927,6 +928,14 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 <p><strong>对应图：</strong></p><ul class="figlinks">
 <li><a href="03_FFT%E6%8D%95%E8%8E%B7/132_FMQL111_%E7%9B%98%E6%97%8B57%E6%A7%BD_PN%E6%8D%95%E8%8E%B7%E6%97%B6%E9%97%B4%E4%B8%8E%E5%B3%B0%E5%80%BC%E8%A3%95%E9%87%8F.png">132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/slots/plot_pn_acquisition_time.py；results/fmql_orbit_20261201/slots/run_slot_sweep.py；results/fmql_motion_original_20261130/fast_wave_link/fmql_functional_receive.m</p>
+</details></article>
+<article id="script_fmql_v111_orbit_pullin"><h3>FMQL v1.1.1 关闭粗校的 Costas 系数对照</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>重放盘旋 57 槽的解扩复样点，每槽从零初始化载波环，对照比例及积分系数和预定时刻的宽窄切换，逐位核对整帧载荷。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>单径无噪声功能级 Prompt 重放，工况内多普勒约 ±472 Hz。最大远离点另运行原定点 RTL 后端，节拍压缩。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="05_Costas%E7%8E%AF/133_FMQL111_%E5%85%B3%E9%97%AD%E7%B2%97%E6%A0%A1_Costas%E7%B3%BB%E6%95%B0%E4%B8%8E%E7%9B%98%E6%97%8B%E6%94%B6%E5%B8%A7.png">133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/carrier_pullin_no_coarse/export_pullin_prompts.m；results/fmql_orbit_20261201/carrier_pullin_no_coarse/replay_pullin.py；results/fmql_orbit_20261201/carrier_pullin_no_coarse/run_rtl_fixed8.py</p>
 </details></article>
 <h2 id="group-official">E · 官方 AD9361 器件收发台架</h2>
 <p class="groupnote">模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。</p>
@@ -1826,5 +1835,7 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <details><summary>131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</summary><p>已按登记信息关联模块；具体场景及信号说明：时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。</p>
 </details>
 <details><summary>132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png</summary><p>已按登记信息关联模块；具体场景及信号说明：首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。</p>
+</details>
+<details><summary>133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png</summary><p>已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。</p>
 </details>
 <script>document.querySelectorAll('[data-diagram][data-zoom]').forEach(button=>button.addEventListener('click',()=>{const image=document.getElementById('image-'+button.dataset.diagram);image.style.width=(100*Number(button.dataset.zoom))+'%';}));</script></main></html>

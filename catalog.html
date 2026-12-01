@@ -91,6 +91,7 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <option value="script_fmql_v111_orbit_slots">FMQL v1.1.1 盘旋一圈分时接收</option>
 <option value="script_fmql_v111_orbit_rtl">FMQL v1.1.1 盘旋样点的原 RTL 后端复核</option>
 <option value="script_fmql_v111_orbit_acq">FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量</option>
+<option value="script_fmql_v111_orbit_pullin">FMQL v1.1.1 关闭粗校的 Costas 系数对照</option>
 </select> <a id="module-help" href="modules.html">查看模块说明</a><p id="filter-count">显示全部图片</p></div>
 <section data-category="0" id="c0"><h2>00_导航与方案说明</h2><p class="note">迁移主线、实际模型图、导航入口与历史方案框图；不同图的来源和验证范围见各自图注。</p><div class="grid">
 <article data-era="historical" data-modules="script_ui"><span class="badge old">历史参考</span><h3>90_旧中频_参数界面.png</h3><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" target="_blank"><img loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" alt="90_旧中频_参数界面.png"></a><p>历史界面截图，不表示当前运行状态。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -458,6 +459,11 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <article data-era="current" data-modules="script_fmql_v111_bandwidth"><span class="badge">功能仿真：FMQL v1.1.1 / 250 MHz 中频源码参数</span><h3>117_FMQL111_载波环带宽.png</h3><a href="05_Costas%E7%8E%AF/117_FMQL111_%E8%BD%BD%E6%B3%A2%E7%8E%AF%E5%B8%A6%E5%AE%BD.png" target="_blank"><img loading="lazy" src="05_Costas%E7%8E%AF/117_FMQL111_%E8%BD%BD%E6%B3%A2%E7%8E%AF%E5%B8%A6%E5%AE%BD.png" alt="117_FMQL111_载波环带宽.png"></a><p>Costas 带宽随归一化幅度变化；按 80 us 原信号时间计算，非 1 us 集中回放时间。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
 <li><a href="modules.html#script_fmql_v111_bandwidth">FMQL v1.1.1：捕获频偏响应与闭环带宽</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：Costas 带宽随归一化幅度变化；按 80 us 原信号时间计算，非 1 us 集中回放时间。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_orbit_pullin script_fmql_v111_orbit_rtl"><span class="badge">57 槽功能级解扩 Prompt 重放，附最大远离点的原定点 RTL 后端对照。</span><h3>133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png</h3><a href="05_Costas%E7%8E%AF/133_FMQL111_%E5%85%B3%E9%97%AD%E7%B2%97%E6%A0%A1_Costas%E7%B3%BB%E6%95%B0%E4%B8%8E%E7%9B%98%E6%97%8B%E6%94%B6%E5%B8%A7.png" target="_blank"><img loading="lazy" src="05_Costas%E7%8E%AF/133_FMQL111_%E5%85%B3%E9%97%AD%E7%B2%97%E6%A0%A1_Costas%E7%B3%BB%E6%95%B0%E4%B8%8E%E7%9B%98%E6%97%8B%E6%94%B6%E5%B8%A7.png" alt="133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png"></a><p>同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_orbit_pullin">FMQL v1.1.1 关闭粗校的 Costas 系数对照</a>：登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="modules.html#script_fmql_v111_orbit_rtl">FMQL v1.1.1 盘旋样点的原 RTL 后端复核</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。</p>
 </details></article>
 </div></section>
 <section data-category="6" id="c6"><h2>06_帧同步与信息恢复</h2><p class="note">新增功能载荷逐字节/判决/帧结构独立图；真实RTL连续帧分段见08类。当前功能已知测试载荷不替代CRC，时间应用报文见10类。</p><div class="grid">

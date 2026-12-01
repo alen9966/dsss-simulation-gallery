@@ -1054,6 +1054,7 @@ FMQL v1.1.1 盘旋样点的原 RTL 后端复核
 参数：
 实现：results/fmql_orbit_20261201/rtl_check/run_orbit_rtl.py
 对应图：08_MATLAB_Simulink_RTL对照/131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png；登记的新图对应模块；场景及信号说明见图注
+对应图：05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png；登记的新图对应模块；场景及信号说明见图注
 
 FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量
 
@@ -1066,6 +1067,18 @@ FMQL v1.1.1 盘旋 PN 捕获窗口与判决裕量
 参数：
 实现：results/fmql_orbit_20261201/slots/plot_pn_acquisition_time.py；results/fmql_orbit_20261201/slots/run_slot_sweep.py；results/fmql_motion_original_20261130/fast_wave_link/fmql_functional_receive.m
 对应图：03_FFT捕获/132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png；登记的新图对应模块；场景及信号说明见图注
+
+FMQL v1.1.1 关闭粗校的 Costas 系数对照
+
+作用：重放盘旋 57 槽的解扩复样点，每槽从零初始化载波环，对照比例及积分系数和预定时刻的宽窄切换，逐位核对整帧载荷。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：单径无噪声功能级 Prompt 重放，工况内多普勒约 ±472 Hz。最大远离点另运行原定点 RTL 后端，节拍压缩。
+日志：
+参数：
+实现：results/fmql_orbit_20261201/carrier_pullin_no_coarse/export_pullin_prompts.m；results/fmql_orbit_20261201/carrier_pullin_no_coarse/replay_pullin.py；results/fmql_orbit_20261201/carrier_pullin_no_coarse/run_rtl_fixed8.py
+对应图：05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png；登记的新图对应模块；场景及信号说明见图注
 
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
@@ -1980,3 +1993,6 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：03_FFT捕获/132_FMQL111_盘旋57槽_PN捕获时间与峰值裕量.png
 来源：已按登记信息关联模块；具体场景及信号说明：首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。
+
+图：05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png
+来源：已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。

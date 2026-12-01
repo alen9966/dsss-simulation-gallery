@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "copied_files": 209,
+  "copied_files": 210,
   "original_files_preserved": true,
   "files": [
     {
@@ -6305,6 +6305,31 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：首窗末样点在槽首后 159.96 µs，按斜距扣除传播时延后为信号到达后约 155.51–158.54 µs。归一化峰值 0.9715–0.9969，主峰与窗内次峰幅度比 6.172–6.286。每个窗口通过两个门限。时间为 MATLAB 功能模型收满窗口所需时间，硬件计算延迟及信道噪声等因素未验证。"
+    },
+    {
+      "category": 5,
+      "source": "project/results/fmql_orbit_20261201/carrier_pullin_no_coarse/orbit_costas_pullin.png",
+      "filename": "133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png",
+      "status": "57 槽功能级解扩 Prompt 重放，附最大远离点的原定点 RTL 后端对照。",
+      "note": "同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。",
+      "requested_module_ids": [
+        "script_fmql_v111_orbit_pullin",
+        "script_fmql_v111_orbit_rtl"
+      ],
+      "relative_path": "05_Costas环/133_FMQL111_关闭粗校_Costas系数与盘旋收帧.png",
+      "decoded_pixel_sha256": "4d14a637a7999e8121e43101843d29c43b537bd03ae95d006e60efd3a3618c69",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_orbit_pullin",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        },
+        {
+          "id": "script_fmql_v111_orbit_rtl",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：同一组 57 个时隙，P×8、I×64 时全部收到完整 100 字节。前 256 符号使用该系数、随后恢复原值也全部收对。仅在最大远离点以原定点 RTL 后端复核固定 ×8 方案，原 PS 校验通过。单径、无噪声、压缩后端节拍，未用真实整链或硬件测量捕获带宽、噪声容限和测时精度。"
     }
   ]
 }
