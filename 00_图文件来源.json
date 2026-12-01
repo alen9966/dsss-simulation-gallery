@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "copied_files": 213,
+  "copied_files": 214,
   "original_files_preserved": true,
   "files": [
     {
@@ -6390,6 +6390,26 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。"
+    },
+    {
+      "category": 3,
+      "source": "project/results/fmql_orbit_20261201/dynamic_receiver_guide/lab/rtl_acquisition/rtl_capture_windows.png",
+      "filename": "137_FMQL111_原FFT捕获RTL_双窗及码峰位置.png",
+      "status": "实际 fft_cap_3 及原 FFT/IFFT IP、相关模板 ROM 的 XSim 分段。暖启动 8 个工况、21 次窗判决。",
+      "note": "幅度 4096 的三个频偏点均在第 2 窗确认，第 37 码片与注入相符。幅度 30000 的四个工况、全零输入各观测三窗均未输出有效。−519 Hz、高幅度时有一窗超过门限，仍未连续两次通过。比较数值从关联窗选取；未统计信道噪声虚警概率，未验证射频前端、整机延时或连续频偏范围。",
+      "requested_module_ids": [
+        "script_fmql_v111_rtl_fft_window"
+      ],
+      "relative_path": "03_FFT捕获/137_FMQL111_原FFT捕获RTL_双窗及码峰位置.png",
+      "decoded_pixel_sha256": "159bbf6e41ab1dbdfc394a0a6fefb768544d900c67ce4284048b707b051b1c0e",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_rtl_fft_window",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：幅度 4096 的三个频偏点均在第 2 窗确认，第 37 码片与注入相符。幅度 30000 的四个工况、全零输入各观测三窗均未输出有效。−519 Hz、高幅度时有一窗超过门限，仍未连续两次通过。比较数值从关联窗选取；未统计信道噪声虚警概率，未验证射频前端、整机延时或连续频偏范围。"
     }
   ]
 }

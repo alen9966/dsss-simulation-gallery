@@ -1116,6 +1116,18 @@ FMQL v1.1.1 码速偏差与码速斜率网格
 实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/run_dll_rate_grid.m；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/plot_dll_tracking.py
 对应图：04_DLL与解扩/136_FMQL111_已捕获DLL码环_码速和斜率网格.png；登记的新图对应模块；场景及信号说明见图注
 
+FMQL v1.1.1 原 FFT 捕获器逐窗 XSim 对照
+
+作用：记录原 fft_cap_3 的每窗峰值、均值门限、前窗通过状态和 cap_data_valid 输出；按确认窗起始码片比对报告峰位。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：实际捕获 RTL/IP/ROM，输入为无噪声理想定点码片。八个暖启动离散工况，未连射频、ADC 或接收滤波前端。
+日志：
+参数：
+实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/rtl_acquisition/tb_capture_configured.v；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/rtl_acquisition/run_grid.py；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/rtl_acquisition/plot_rtl_capture.py
+对应图：03_FFT捕获/137_FMQL111_原FFT捕获RTL_双窗及码峰位置.png；登记的新图对应模块；场景及信号说明见图注
+
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
 实际模型框图：00_导航与方案说明/21_官方AD9361_器件收发Simulink模型.png
@@ -2041,3 +2053,6 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：04_DLL与解扩/136_FMQL111_已捕获DLL码环_码速和斜率网格.png
 来源：已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。
+
+图：03_FFT捕获/137_FMQL111_原FFT捕获RTL_双窗及码峰位置.png
+来源：已按登记信息关联模块；具体场景及信号说明：幅度 4096 的三个频偏点均在第 2 窗确认，第 37 码片与注入相符。幅度 30000 的四个工况、全零输入各观测三窗均未输出有效。−519 Hz、高幅度时有一窗超过门限，仍未连续两次通过。比较数值从关联窗选取；未统计信道噪声虚警概率，未验证射频前端、整机延时或连续频偏范围。
