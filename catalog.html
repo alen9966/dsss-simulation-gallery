@@ -10,7 +10,7 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 .module-links{font-size:14px;padding-left:18px}.module-links li{margin:7px 0}.filters{background:white;padding:14px;border-radius:8px;border:1px solid #dae2ec}.filters select{max-width:100%;padding:7px;font:inherit}.module-button{display:inline-block;padding:8px 16px;background:#075fa7;color:white;border-radius:6px;text-decoration:none}.panel-note{font-size:14px}.panel-note summary{cursor:pointer;color:#075fa7}
 .old,.pending{background:#fff0d5;color:#7c4a09}.note{color:#536476}section{margin-top:36px}
 </style><main><h1>完整图册</h1>
-<p>2026-11-30 · XC7Z045 + AD9361 · 已有图分类副本</p>
+<p>2026-12-01 · XC7Z045 + AD9361 · 已有图分类副本</p>
 <p><a href="00_图册索引.html">← 返回成果精选</a> · <a href="https://alen9966.github.io/dsss-simulation-gallery/">在线首页</a> · <a href="https://github.com/alen9966/dsss-simulation-gallery">GitHub仓库</a></p>
 <p class="note">按模块或证据类型查图；点击原图放大，展开图注可查取数节点。历史参考单独筛选，不代表新板验证。</p>
 <p><a href="migration.html">工程主线</a> · <a href="modules.html">模型与模块</a> · <a href="precision_evidence.html">时间精度证据链</a> · <a href="completion.html">近期补齐详情</a></p>
@@ -86,6 +86,10 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <option value="script_fmql_v111_wave_clock">FMQL v1.1.1 双向波形码延迟与原 PS 钟差</option>
 <option value="script_fmql_v111_motion_rtl_backend">FMQL v1.1.1 运动波形与原 RTL 接收后端</option>
 <option value="script_fmql_v111_unaided">FMQL v1.1.1 关闭粗频偏校正后的载荷判决</option>
+<option value="script_fmql_v111_orbit_geometry">FMQL v1.1.1 无人机盘旋的单径运动模型</option>
+<option value="script_fmql_v111_orbit_rx">FMQL v1.1.1 盘旋窗口的浮点波形接收</option>
+<option value="script_fmql_v111_orbit_slots">FMQL v1.1.1 盘旋一圈分时接收</option>
+<option value="script_fmql_v111_orbit_rtl">FMQL v1.1.1 盘旋样点的原 RTL 后端复核</option>
 </select> <a id="module-help" href="modules.html">查看模块说明</a><p id="filter-count">显示全部图片</p></div>
 <section data-category="0" id="c0"><h2>00_导航与方案说明</h2><p class="note">迁移主线、实际模型图、导航入口与历史方案框图；不同图的来源和验证范围见各自图注。</p><div class="grid">
 <article data-era="historical" data-modules="script_ui"><span class="badge old">历史参考</span><h3>90_旧中频_参数界面.png</h3><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" target="_blank"><img loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" alt="90_旧中频_参数界面.png"></a><p>历史界面截图，不表示当前运行状态。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -1146,6 +1150,11 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <li><a href="modules.html#script_fmql_v111_motion_rtl_backend">FMQL v1.1.1 运动波形与原 RTL 接收后端</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。 6 组完整帧逐位一致且原 PS 校验通过。静止起步 +60 g 时浮点接收机漏检帧头，同一组 Prompt 接入原 RTL 后端恢复 100 字节。</p>
 </details></article>
+<article data-era="current" data-modules="script_fmql_v111_orbit_slots script_fmql_v111_orbit_rtl"><span class="badge">单圈分时波形接收仿真，并列原 RTL 后端片段的 3 个代表点。</span><h3>131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</h3><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/131_FMQL111_%E7%9B%98%E6%97%8B%E4%B8%80%E5%9C%88%E5%88%86%E6%97%B6%E6%8E%A5%E6%94%B6%E4%B8%8E%E5%8E%9FRTL%E5%90%8E%E7%AB%AF%E6%8A%BD%E6%9F%A5.png" target="_blank"><img loading="lazy" src="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/131_FMQL111_%E7%9B%98%E6%97%8B%E4%B8%80%E5%9C%88%E5%88%86%E6%97%B6%E6%8E%A5%E6%94%B6%E4%B8%8E%E5%8E%9FRTL%E5%90%8E%E7%AB%AF%E6%8A%BD%E6%9F%A5.png" alt="131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png"></a><p>时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_orbit_slots">FMQL v1.1.1 盘旋一圈分时接收</a>：登记的新图对应模块；场景及信号说明见图注</li>
+<li><a href="modules.html#script_fmql_v111_orbit_rtl">FMQL v1.1.1 盘旋样点的原 RTL 后端复核</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。</p>
+</details></article>
 </div></section>
 <section data-category="9" id="c9"><h2>09_无线性能与鲁棒性</h2><p class="note">当前MATLAB可视化参数探索：自定义FIR、Costas、码率与信道；与历史旧方案场景分开。功能探索不等于真实RTL或70km无线性能验收。</p><div class="grid">
 <article data-era="historical" data-modules="script_link"><span class="badge old">历史参考</span><h3>90_旧方案_无噪声70km.png</h3><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E6%97%A0%E5%99%AA%E5%A3%B070km.png" target="_blank"><img loading="lazy" src="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/90_%E6%97%A7%E6%96%B9%E6%A1%88_%E6%97%A0%E5%99%AA%E5%A3%B070km.png" alt="90_旧方案_无噪声70km.png"></a><p>旧信道/接口模型及假设，不是AD9361新板无线性能验收。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -1295,6 +1304,14 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <li><a href="modules.html#script_fmql_v111_unaided">FMQL v1.1.1 关闭粗频偏校正后的载荷判决</a>：登记的新图对应模块；场景及信号说明见图注</li>
 <li><a href="modules.html#script_fmql_v111_motion_rtl_backend">FMQL v1.1.1 运动波形与原 RTL 接收后端</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_orbit_geometry"><span class="badge">圆轨迹与等速椭圆的单径几何真值，12 个工况。</span><h3>129_FMQL111_无人机盘旋_整圈斜距与多普勒.png</h3><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/129_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_%E6%95%B4%E5%9C%88%E6%96%9C%E8%B7%9D%E4%B8%8E%E5%A4%9A%E6%99%AE%E5%8B%92.png" target="_blank"><img loading="lazy" src="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/129_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_%E6%95%B4%E5%9C%88%E6%96%9C%E8%B7%9D%E4%B8%8E%E5%A4%9A%E6%99%AE%E5%8B%92.png" alt="129_FMQL111_无人机盘旋_整圈斜距与多普勒.png"></a><p>地速和径向速度分别计算。200 km/h 偏置圆每圈多普勒峰值 472.13 Hz，偏置椭圆峰值 465.68 Hz、峰值变化率 181.19 Hz/s。曲线为几何输入，不含捕获和测时性能验收。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_orbit_geometry">FMQL v1.1.1 无人机盘旋的单径运动模型</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：地速和径向速度分别计算。200 km/h 偏置圆每圈多普勒峰值 472.13 Hz，偏置椭圆峰值 465.68 Hz、峰值变化率 181.19 Hz/s。曲线为几何输入，不含捕获和测时性能验收。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_orbit_rx"><span class="badge">浮点波形接收模型，19 个轨道窗口独立冷启动，对照粗校开关。</span><h3>130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png</h3><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/130_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_19%E4%B8%AA%E6%8E%A5%E6%94%B6%E7%AA%97%E5%8F%A3%E6%8D%95%E8%8E%B7%E8%B7%9F%E8%B8%AA%E4%B8%8E%E8%BD%BD%E8%8D%B7.png" target="_blank"><img loading="lazy" src="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/130_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_19%E4%B8%AA%E6%8E%A5%E6%94%B6%E7%AA%97%E5%8F%A3%E6%8D%95%E8%8E%B7%E8%B7%9F%E8%B8%AA%E4%B8%8E%E8%BD%BD%E8%8D%B7.png" alt="130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png"></a><p>各窗运行 PN 捕获、DLL 解扩、Costas 跟踪和 100 字节载荷核对。单向码延迟 RMS 和双向钟差精度属于不同量。本轮不施加载波辅助码环。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_orbit_rx">FMQL v1.1.1 盘旋窗口的浮点波形接收</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：各窗运行 PN 捕获、DLL 解扩、Costas 跟踪和 100 字节载荷核对。单向码延迟 RMS 和双向钟差精度属于不同量。本轮不施加载波辅助码环。</p>
 </details></article>
 </div></section>
 <section data-category="10" id="c10"><h2>10_双向时间比对</h2><p class="note">新增100字节报文/CRC及合成四时标延迟补偿图；历史示意另标注，仍无标定后的可用硬件钟差。</p><div class="grid">

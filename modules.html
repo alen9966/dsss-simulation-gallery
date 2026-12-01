@@ -888,6 +888,38 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 <li><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/128_FMQL111_%E5%85%B3%E9%97%AD%E7%B2%97%E9%A2%91%E5%81%8F%E6%A0%A1%E6%AD%A3%E7%9A%84%E9%80%9F%E5%BA%A6%E4%B8%8E%E5%88%9D%E7%9B%B8%E6%9D%A1%E4%BB%B6.png">128_FMQL111_关闭粗频偏校正的速度与初相条件.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_motion_original_20261130/coarse_off_speed/run_fixed_phase.m；results/fmql_motion_original_20261130/coarse_off_phase/run_phase_sweep.m；results/fmql_motion_original_20261130/coarse_off_rtl/run_unaided_rtl.py</p>
 </details></article>
+<article id="script_fmql_v111_orbit_geometry"><h3>FMQL v1.1.1 无人机盘旋的单径运动模型</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>沿圆或等速椭圆计算地空斜距、径向速度和加速度。由传播时延与其导数计算射频及码多普勒。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>无噪声的几何输入条件，未运行收发状态机。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/129_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_%E6%95%B4%E5%9C%88%E6%96%9C%E8%B7%9D%E4%B8%8E%E5%A4%9A%E6%99%AE%E5%8B%92.png">129_FMQL111_无人机盘旋_整圈斜距与多普勒.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/geometry/orbit_geometry.m；results/fmql_orbit_20261201/geometry/orbit_config.m；results/fmql_orbit_20261201/geometry/orbit_case_summary.m</p>
+</details></article>
+<article id="script_fmql_v111_orbit_rx"><h3>FMQL v1.1.1 盘旋窗口的浮点波形接收</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>输入轨道时刻和运动信道，逐窗执行盲捕获、码环、载波环、帧搜索和载荷核对。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>前端和跟踪均为功能仿真，时间误差针对单向码观测，未测整机钟差。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="09_%E6%97%A0%E7%BA%BF%E6%80%A7%E8%83%BD%E4%B8%8E%E9%B2%81%E6%A3%92%E6%80%A7/130_FMQL111_%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%9B%98%E6%97%8B_19%E4%B8%AA%E6%8E%A5%E6%94%B6%E7%AA%97%E5%8F%A3%E6%8D%95%E8%8E%B7%E8%B7%9F%E8%B8%AA%E4%B8%8E%E8%BD%BD%E8%8D%B7.png">130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/rx/run_orbit_rx.m；results/fmql_orbit_20261201/rx/plot_bursts.py</p>
+</details></article>
+<article id="script_fmql_v111_orbit_slots"><h3>FMQL v1.1.1 盘旋一圈分时接收</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>在连续轨迹上按从站发射时隙启动接收机，每个时隙对照粗校开关。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>未跨突发保留环路状态。单径、无噪声，未加入真实回帧调度和硬件。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/131_FMQL111_%E7%9B%98%E6%97%8B%E4%B8%80%E5%9C%88%E5%88%86%E6%97%B6%E6%8E%A5%E6%94%B6%E4%B8%8E%E5%8E%9FRTL%E5%90%8E%E7%AB%AF%E6%8A%BD%E6%9F%A5.png">131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/slots/run_slot_sweep.py；results/fmql_orbit_20261201/slots/plot_revisit.py</p>
+</details></article>
+<article id="script_fmql_v111_orbit_rtl"><h3>FMQL v1.1.1 盘旋样点的原 RTL 后端复核</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>MATLAB 输出解扩后的 Prompt，原 RTL 完成归一化、Costas、判决和解帧，原 PS 校验完整载荷。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>后端仿真使用压缩节拍。代表点通过仅覆盖相应的实际 RTL 片段。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="08_MATLAB_Simulink_RTL%E5%AF%B9%E7%85%A7/131_FMQL111_%E7%9B%98%E6%97%8B%E4%B8%80%E5%9C%88%E5%88%86%E6%97%B6%E6%8E%A5%E6%94%B6%E4%B8%8E%E5%8E%9FRTL%E5%90%8E%E7%AB%AF%E6%8A%BD%E6%9F%A5.png">131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/rtl_check/run_orbit_rtl.py</p>
+</details></article>
 <h2 id="group-official">E · 官方 AD9361 器件收发台架</h2>
 <p class="groupnote">模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。</p>
 <section class="model-diagram" id="diagram-official"><h3>实际 Simulink 模型框图</h3><p>models/dsss_ad9361_official.slx实际顶层，由MATLAB直接导出；入口open_ad9361_simulink.m，独立构建器build_ad9361_official_simulink.m。默认100ms/70km：148字节在12.5kbps下占94.72ms，另含约233.495us传播时间。waveform模式2ms/70km供波形观察；smoke模式20us/零距离仅做数值回归。功能级组帧/PN1000/FIR201/抽取及量化预生成50MSPS输入，连接官方AD9361 TX FIR/HB/DAC/RF、RF路径Delay/Gain、官方RX RF/ADC/HB/FIR，输出TX/RX Scope、officialRx和Simulation_Time。DAC200MHz/ADC400MHz，RF2GHz，理想公共LO，固定幅度衰减1e-4(-80dB)；70km传播在200MSPS路径取整为46699点，距离与StopTime独立。模拟带宽8/12.5MHz为候选规格，器件噪声非线性未实物标定；无外加AWGN/多径/衰落/独立铷钟。Scope使用1ms Scroll累计时间窗口及有界显示历史，进度每1ms记录；完整源数据在运行初始化时生成，不重复播放保存的12000点预览。新进程20us回归1001点与已验证脚本I/Q最大差值0；100ms初始化5,008,000输入点通过。100ms是已保存配置，不等于长时运行或完整载荷验收；2ms/70km实际计算得到100001点、到达前后RMS分别27.7102/120.3938码值；重验绘图通过。台架无在线DLL/Costas/解帧，完整通信功能参考仍为dsss_ad9361_link.mdl；非真实RTL/实板/测时精度证明。原始三模型保留；公开仅顶层图与说明，不发布官方模型/IP。 当前用户确认条件已于2026-10-16改为1.055GHz、10MHz参考、≤5km；本图仍保留2026-10-15的2GHz/70km条件，不能当成新场景验证，见field_environment.html。</p><div class="diagram-toolbar"><button type="button" data-diagram="official" data-zoom="1">适合宽度</button><button type="button" data-diagram="official" data-zoom="2">放大 2 倍</button><button type="button" data-diagram="official" data-zoom="3">放大 3 倍</button><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" target="_blank" rel="noopener">打开高清原图 / 下载</a></div><p class="note">放大后可横向滚动查看。模型中的S-function内部算法解释见各模块卡片。</p><div class="diagram-viewport"><img id="image-official" loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" alt="E · 官方 AD9361 器件收发台架实际模块及连线"></div></section>
@@ -1778,5 +1810,11 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <details><summary>127_FMQL111_速度加速度代表工况_原RTL接收后端.png</summary><p>已按登记信息关联模块；具体场景及信号说明：外加粗频偏校正为对照方案，解扩的 Prompt 经固定幅度标定、定点化，仿真压缩符号输入间隔。漏检帧头时 PS 无完整帧可验。此图仅覆盖列出片段。 6 组完整帧逐位一致且原 PS 校验通过。静止起步 +60 g 时浮点接收机漏检帧头，同一组 Prompt 接入原 RTL 后端恢复 100 字节。</p>
 </details>
 <details><summary>128_FMQL111_关闭粗频偏校正的速度与初相条件.png</summary><p>已按登记信息关联模块；具体场景及信号说明：固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。</p>
+</details>
+<details><summary>129_FMQL111_无人机盘旋_整圈斜距与多普勒.png</summary><p>已按登记信息关联模块；具体场景及信号说明：地速和径向速度分别计算。200 km/h 偏置圆每圈多普勒峰值 472.13 Hz，偏置椭圆峰值 465.68 Hz、峰值变化率 181.19 Hz/s。曲线为几何输入，不含捕获和测时性能验收。</p>
+</details>
+<details><summary>130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png</summary><p>已按登记信息关联模块；具体场景及信号说明：各窗运行 PN 捕获、DLL 解扩、Costas 跟踪和 100 字节载荷核对。单向码延迟 RMS 和双向钟差精度属于不同量。本轮不施加载波辅助码环。</p>
+</details>
+<details><summary>131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png</summary><p>已按登记信息关联模块；具体场景及信号说明：时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。</p>
 </details>
 <script>document.querySelectorAll('[data-diagram][data-zoom]').forEach(button=>button.addEventListener('click',()=>{const image=document.getElementById('image-'+button.dataset.diagram);image.style.width=(100*Number(button.dataset.zoom))+'%';}));</script></main></html>

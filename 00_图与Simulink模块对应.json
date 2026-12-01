@@ -1708,6 +1708,78 @@
       ],
       "logs": "",
       "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_orbit_geometry",
+      "title": "FMQL v1.1.1 无人机盘旋的单径运动模型",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "沿圆或等速椭圆计算地空斜距、径向速度和加速度。由传播时延与其导数计算射频及码多普勒。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "无噪声的几何输入条件，未运行收发状态机。",
+      "sources": [
+        "results/fmql_orbit_20261201/geometry/orbit_geometry.m",
+        "results/fmql_orbit_20261201/geometry/orbit_config.m",
+        "results/fmql_orbit_20261201/geometry/orbit_case_summary.m"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_orbit_rx",
+      "title": "FMQL v1.1.1 盘旋窗口的浮点波形接收",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "输入轨道时刻和运动信道，逐窗执行盲捕获、码环、载波环、帧搜索和载荷核对。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "前端和跟踪均为功能仿真，时间误差针对单向码观测，未测整机钟差。",
+      "sources": [
+        "results/fmql_orbit_20261201/rx/run_orbit_rx.m",
+        "results/fmql_orbit_20261201/rx/plot_bursts.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_orbit_slots",
+      "title": "FMQL v1.1.1 盘旋一圈分时接收",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "在连续轨迹上按从站发射时隙启动接收机，每个时隙对照粗校开关。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "未跨突发保留环路状态。单径、无噪声，未加入真实回帧调度和硬件。",
+      "sources": [
+        "results/fmql_orbit_20261201/slots/run_slot_sweep.py",
+        "results/fmql_orbit_20261201/slots/plot_revisit.py"
+      ],
+      "logs": "",
+      "tune": ""
+    },
+    {
+      "id": "script_fmql_v111_orbit_rtl",
+      "title": "FMQL v1.1.1 盘旋样点的原 RTL 后端复核",
+      "group": "script",
+      "model": null,
+      "block_paths": [],
+      "inputs": "配置、COE、历史MATLAB或Xsim导出。",
+      "outputs": "图像/统计/示意，不是Simulink端口。",
+      "purpose": "MATLAB 输出解扩后的 Prompt，原 RTL 完成归一化、Costas、判决和解帧，原 PS 校验完整载荷。",
+      "observe": "对照图的真实产生路径；没有对应块的图不编造模块名。",
+      "limits": "后端仿真使用压缩节拍。代表点通过仅覆盖相应的实际 RTL 片段。",
+      "sources": [
+        "results/fmql_orbit_20261201/rtl_check/run_orbit_rtl.py"
+      ],
+      "logs": "",
+      "tune": ""
     }
   ],
   "figures": [
@@ -6404,6 +6476,49 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：固定初相、匀速时，细扫的正方向 +30 km/h 能收对，+31 km/h 已有载荷错。负方向 −28 km/h 能收对，−29 km/h 漏检帧头。主矩阵使用 MATLAB 浮点接收机。原 RTL 复核从解扩后的定点 Prompt 开始，仿真压缩后端节拍。各组单帧、单径、无噪声，未测误帧率或实飞速度界限。"
+    },
+    {
+      "relative_path": "09_无线性能与鲁棒性/129_FMQL111_无人机盘旋_整圈斜距与多普勒.png",
+      "filename": "129_FMQL111_无人机盘旋_整圈斜距与多普勒.png",
+      "status": "圆轨迹与等速椭圆的单径几何真值，12 个工况。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_orbit_geometry",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：地速和径向速度分别计算。200 km/h 偏置圆每圈多普勒峰值 472.13 Hz，偏置椭圆峰值 465.68 Hz、峰值变化率 181.19 Hz/s。曲线为几何输入，不含捕获和测时性能验收。"
+    },
+    {
+      "relative_path": "09_无线性能与鲁棒性/130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png",
+      "filename": "130_FMQL111_无人机盘旋_19个接收窗口捕获跟踪与载荷.png",
+      "status": "浮点波形接收模型，19 个轨道窗口独立冷启动，对照粗校开关。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_orbit_rx",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：各窗运行 PN 捕获、DLL 解扩、Costas 跟踪和 100 字节载荷核对。单向码延迟 RMS 和双向钟差精度属于不同量。本轮不施加载波辅助码环。"
+    },
+    {
+      "relative_path": "08_MATLAB_Simulink_RTL对照/131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png",
+      "filename": "131_FMQL111_盘旋一圈分时接收与原RTL后端抽查.png",
+      "status": "单圈分时波形接收仿真，并列原 RTL 后端片段的 3 个代表点。",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_orbit_slots",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        },
+        {
+          "id": "script_fmql_v111_orbit_rtl",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：时隙使用同一轨迹的绝对时刻，每个突发独立启动环路。原定点 RTL 从解扩后的 Prompt 开始，采用压缩节拍。未验证板上全链、跨时隙环路保持、双向协议调度或 1 ns 钟差。 57 槽均捕获 PN，关闭粗校收对 7 帧，开启后收对 57 帧。"
     }
   ],
   "layout_verification": {
