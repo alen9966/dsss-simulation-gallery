@@ -94,6 +94,7 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <option value="script_fmql_v111_orbit_pullin">FMQL v1.1.1 关闭粗校的 Costas 系数对照</option>
 <option value="script_fmql_v111_slot_pair">FMQL v1.1.1 机载主站和地站的成对时隙</option>
 <option value="script_fmql_v111_costas_grid">FMQL v1.1.1 独立载波环频偏和初相扫描</option>
+<option value="script_fmql_v111_dll_rate_grid">FMQL v1.1.1 码速偏差与码速斜率网格</option>
 </select> <a id="module-help" href="modules.html">查看模块说明</a><p id="filter-count">显示全部图片</p></div>
 <section data-category="0" id="c0"><h2>00_导航与方案说明</h2><p class="note">迁移主线、实际模型图、导航入口与历史方案框图；不同图的来源和验证范围见各自图注。</p><div class="grid">
 <article data-era="historical" data-modules="script_ui"><span class="badge old">历史参考</span><h3>90_旧中频_参数界面.png</h3><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" target="_blank"><img loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/90_%E6%97%A7%E4%B8%AD%E9%A2%91_%E5%8F%82%E6%95%B0%E7%95%8C%E9%9D%A2.png" alt="90_旧中频_参数界面.png"></a><p>历史界面截图，不表示当前运行状态。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
@@ -415,6 +416,10 @@ img{width:100%;height:240px;object-fit:contain;background:#f8fafc}h3{font-size:1
 <article data-era="current" data-modules="script_fmql_v111_bandwidth"><span class="badge">功能仿真：FMQL v1.1.1 / 250 MHz 中频源码参数</span><h3>116_FMQL111_码环带宽.png</h3><a href="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/116_FMQL111_%E7%A0%81%E7%8E%AF%E5%B8%A6%E5%AE%BD.png" target="_blank"><img loading="lazy" src="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/116_FMQL111_%E7%A0%81%E7%8E%AF%E5%B8%A6%E5%AE%BD.png" alt="116_FMQL111_码环带宽.png"></a><p>实际 PI 系数和平均鉴别曲线下的 DLL 闭环带宽；整数 PI 正弦注入核对。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
 <li><a href="modules.html#script_fmql_v111_bandwidth">FMQL v1.1.1：捕获频偏响应与闭环带宽</a>：登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：实际 PI 系数和平均鉴别曲线下的 DLL 闭环带宽；整数 PI 正弦注入核对。 来自同事 fmql045timepmodule_v1.1.1，不能直接套用 native50/V11。未完成 RTL 闭环对拍或板测。说明页 fmql_v111_bandwidth.html。</p>
+</details></article>
+<article data-era="current" data-modules="script_fmql_v111_dll_rate_grid"><span class="badge">原整数码环的符号级独立模型。任务网格 3,445 个组合，另列 150 个压力组合。</span><h3>136_FMQL111_已捕获DLL码环_码速和斜率网格.png</h3><a href="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/136_FMQL111_%E5%B7%B2%E6%8D%95%E8%8E%B7DLL%E7%A0%81%E7%8E%AF_%E7%A0%81%E9%80%9F%E5%92%8C%E6%96%9C%E7%8E%87%E7%BD%91%E6%A0%BC.png" target="_blank"><img loading="lazy" src="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/136_FMQL111_%E5%B7%B2%E6%8D%95%E8%8E%B7DLL%E7%A0%81%E7%8E%AF_%E7%A0%81%E9%80%9F%E5%92%8C%E6%96%9C%E7%8E%87%E7%BD%91%E6%A0%BC.png" alt="136_FMQL111_已捕获DLL码环_码速和斜率网格.png"></a><p>五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。</p><p><strong>对应模块 / 图源：</strong></p><ul class="module-links">
+<li><a href="modules.html#script_fmql_v111_dll_rate_grid">FMQL v1.1.1 码速偏差与码速斜率网格</a>：登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details class="panel-note"><summary>这张图从哪里取数 / 如何阅读</summary><p>已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。</p>
 </details></article>
 </div></section>
 <section data-category="5" id="c5"><h2>05_Costas环</h2><p class="note">新增raw40功能跟踪/星座/PI响应和归一化独立图；PI响应不等于闭环带宽，旧方案阶跃图保留单独标签。</p><div class="grid">

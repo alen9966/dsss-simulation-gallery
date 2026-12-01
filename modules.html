@@ -953,6 +953,14 @@ hilite_system(&#x27;dsss_wireless_link/Costas_I_Q&#x27;,&#x27;find&#x27;);</pre>
 <li><a href="05_Costas%E7%8E%AF/135_FMQL111_%E7%8B%AC%E7%AB%8BCostas_%E5%88%9D%E5%A7%8B%E9%A2%91%E5%81%8F%E7%BD%91%E6%A0%BC%E5%92%8C%E6%AE%8B%E5%B7%AE%E8%BE%B9%E7%95%8C.png">135_FMQL111_独立Costas_初始频偏网格和残差边界.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
 </ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/dynamic_receiver_guide/lab/sweep_costas.py；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py</p>
 </details></article>
+<article id="script_fmql_v111_dll_rate_grid"><h3>FMQL v1.1.1 码速偏差与码速斜率网格</h3>
+<p class="note">类型：独立脚本/展示；没有对应Simulink块。</p>
+<p>从真实波形的周期 PN 相关生成早迟鉴别曲线，复用原整数 PI 运算与系数，按训练末起的绝对误差和载荷期 RMS 分开计数。</p><table><tr><th>输入</th><td>配置、COE、历史MATLAB或Xsim导出。</td></tr><tr><th>输出</th><td>图像/统计/示意，不是Simulink端口。</td></tr>
+</table><p><strong>怎么看：</strong>对照图的真实产生路径；没有对应块的图不编造模块名。</p><p class="scope"><strong>验证边界：</strong>理想单径无噪声、已捕获、离散格点、单向码相位；未用完整接收 RTL 和硬件验证双向钟差。</p>
+<p><strong>对应图：</strong></p><ul class="figlinks">
+<li><a href="04_DLL%E4%B8%8E%E8%A7%A3%E6%89%A9/136_FMQL111_%E5%B7%B2%E6%8D%95%E8%8E%B7DLL%E7%A0%81%E7%8E%AF_%E7%A0%81%E9%80%9F%E5%92%8C%E6%96%9C%E7%8E%87%E7%BD%91%E6%A0%BC.png">136_FMQL111_已捕获DLL码环_码速和斜率网格.png</a> — 登记的新图对应模块；场景及信号说明见图注</li>
+</ul><details><summary>实现位置与本地定位命令</summary><p class="note">results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/run_dll_rate_grid.m；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/plot_dll_tracking.py</p>
+</details></article>
 <h2 id="group-official">E · 官方 AD9361 器件收发台架</h2>
 <p class="groupnote">模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。</p>
 <section class="model-diagram" id="diagram-official"><h3>实际 Simulink 模型框图</h3><p>models/dsss_ad9361_official.slx实际顶层，由MATLAB直接导出；入口open_ad9361_simulink.m，独立构建器build_ad9361_official_simulink.m。默认100ms/70km：148字节在12.5kbps下占94.72ms，另含约233.495us传播时间。waveform模式2ms/70km供波形观察；smoke模式20us/零距离仅做数值回归。功能级组帧/PN1000/FIR201/抽取及量化预生成50MSPS输入，连接官方AD9361 TX FIR/HB/DAC/RF、RF路径Delay/Gain、官方RX RF/ADC/HB/FIR，输出TX/RX Scope、officialRx和Simulation_Time。DAC200MHz/ADC400MHz，RF2GHz，理想公共LO，固定幅度衰减1e-4(-80dB)；70km传播在200MSPS路径取整为46699点，距离与StopTime独立。模拟带宽8/12.5MHz为候选规格，器件噪声非线性未实物标定；无外加AWGN/多径/衰落/独立铷钟。Scope使用1ms Scroll累计时间窗口及有界显示历史，进度每1ms记录；完整源数据在运行初始化时生成，不重复播放保存的12000点预览。新进程20us回归1001点与已验证脚本I/Q最大差值0；100ms初始化5,008,000输入点通过。100ms是已保存配置，不等于长时运行或完整载荷验收；2ms/70km实际计算得到100001点、到达前后RMS分别27.7102/120.3938码值；重验绘图通过。台架无在线DLL/Costas/解帧，完整通信功能参考仍为dsss_ad9361_link.mdl；非真实RTL/实板/测时精度证明。原始三模型保留；公开仅顶层图与说明，不发布官方模型/IP。 当前用户确认条件已于2026-10-16改为1.055GHz、10MHz参考、≤5km；本图仍保留2026-10-15的2GHz/70km条件，不能当成新场景验证，见field_environment.html。</p><div class="diagram-toolbar"><button type="button" data-diagram="official" data-zoom="1">适合宽度</button><button type="button" data-diagram="official" data-zoom="2">放大 2 倍</button><button type="button" data-diagram="official" data-zoom="3">放大 3 倍</button><a href="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" target="_blank" rel="noopener">打开高清原图 / 下载</a></div><p class="note">放大后可横向滚动查看。模型中的S-function内部算法解释见各模块卡片。</p><div class="diagram-viewport"><img id="image-official" loading="lazy" src="00_%E5%AF%BC%E8%88%AA%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AF%B4%E6%98%8E/21_%E5%AE%98%E6%96%B9AD9361_%E5%99%A8%E4%BB%B6%E6%94%B6%E5%8F%91Simulink%E6%A8%A1%E5%9E%8B.png" alt="E · 官方 AD9361 器件收发台架实际模块及连线"></div></section>
@@ -1857,5 +1865,7 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 <details><summary>134_FMQL111_盘旋双向57对时隙_载荷逐位核对.png</summary><p>已按登记信息关联模块；具体场景及信号说明：使用同一 100 字节已知载荷，经原系数和加宽载波环分别核对。两个方向均在所选 57 次完成 PN 捕获。每秒仅抽测这两槽，理想单径无噪声及相同标称时钟。图中误差是载荷期单向码时延观测，未验证整机 PS 调度、实时回包及两站钟差。</p>
 </details>
 <details><summary>135_FMQL111_独立Costas_初始频偏网格和残差边界.png</summary><p>已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。</p>
+</details>
+<details><summary>136_FMQL111_已捕获DLL码环_码速和斜率网格.png</summary><p>已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。</p>
 </details>
 <script>document.querySelectorAll('[data-diagram][data-zoom]').forEach(button=>button.addEventListener('click',()=>{const image=document.getElementById('image-'+button.dataset.diagram);image.style.width=(100*Number(button.dataset.zoom))+'%';}));</script></main></html>

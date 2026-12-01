@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "copied_files": 212,
+  "copied_files": 213,
   "original_files_preserved": true,
   "files": [
     {
@@ -6370,6 +6370,26 @@
       ],
       "panel_map": [],
       "provenance": "已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。"
+    },
+    {
+      "category": 4,
+      "source": "project/results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/dll_rate_tracking.png",
+      "filename": "136_FMQL111_已捕获DLL码环_码速和斜率网格.png",
+      "status": "原整数码环的符号级独立模型。任务网格 3,445 个组合，另列 150 个压力组合。",
+      "note": "五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。",
+      "requested_module_ids": [
+        "script_fmql_v111_dll_rate_grid"
+      ],
+      "relative_path": "04_DLL与解扩/136_FMQL111_已捕获DLL码环_码速和斜率网格.png",
+      "decoded_pixel_sha256": "413d98fa8e9b1733d5ea118aeb7d6e98b58dc4094735cae48bfa1d13750ba133",
+      "module_refs": [
+        {
+          "id": "script_fmql_v111_dll_rate_grid",
+          "relation": "登记的新图对应模块；场景及信号说明见图注"
+        }
+      ],
+      "panel_map": [],
+      "provenance": "已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。"
     }
   ]
 }

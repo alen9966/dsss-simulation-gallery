@@ -1104,6 +1104,18 @@ FMQL v1.1.1 独立载波环频偏和初相扫描
 实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/sweep_costas.py；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/plot_receiver_tests.py
 对应图：05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png；登记的新图对应模块；场景及信号说明见图注
 
+FMQL v1.1.1 码速偏差与码速斜率网格
+
+作用：从真实波形的周期 PN 相关生成早迟鉴别曲线，复用原整数 PI 运算与系数，按训练末起的绝对误差和载荷期 RMS 分开计数。
+输入：配置、COE、历史MATLAB或Xsim导出。
+输出：图像/统计/示意，不是Simulink端口。
+观察：对照图的真实产生路径；没有对应块的图不编造模块名。
+边界：理想单径无噪声、已捕获、离散格点、单向码相位；未用完整接收 RTL 和硬件验证双向钟差。
+日志：
+参数：
+实现：results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/run_dll_rate_grid.m；results/fmql_orbit_20261201/dynamic_receiver_guide/lab/dll_rate/plot_dll_tracking.py
+对应图：04_DLL与解扩/136_FMQL111_已捕获DLL码环_码速和斜率网格.png；登记的新图对应模块；场景及信号说明见图注
+
 E · 官方 AD9361 器件收发台架
 模型文件：models/dsss_ad9361_official.slx；入口open_ad9361_simulink。官方器件收发台架，与A组完整通信功能参考明确区分。
 实际模型框图：00_导航与方案说明/21_官方AD9361_器件收发Simulink模型.png
@@ -2026,3 +2038,6 @@ D面板区分通信与日志问题：B控制台队列丢记录增加1851，串�
 
 图：05_Costas环/135_FMQL111_独立Costas_初始频偏网格和残差边界.png
 来源：已按登记信息关联模块；具体场景及信号说明：通过区间的端点只取等步长对称测试点。四档逐位正确端点为 ±50、±150、±425、±850 Hz；另加逐符号相位和频率残差门限后为无、±100、±325、±850 Hz。首档在 0 Hz 即有初相未满足严格门限。未扫描网格中间频率，亦未验证实际无线链路、前端码捕获或工程带宽。
+
+图：04_DLL与解扩/136_FMQL111_已捕获DLL码环_码速和斜率网格.png
+来源：已按登记信息关联模块；具体场景及信号说明：五个初始码偏、53 个码速偏差与 13 个码速斜率全部在训练结束前进入 ≤1 ns 的绝对码时延误差带，并维持至本突发结束。压力网格按训练末保持、载荷期 RMS 两种标准分别计数。单向跟踪误差；不含初始捕获、逐样点 RTL 或硬件双向钟差实测。
